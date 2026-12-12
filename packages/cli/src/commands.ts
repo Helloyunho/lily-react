@@ -102,13 +102,15 @@ export const init = withCommon(new Command('init'))
 
     const uiAlias = aliasFor(cwd, uiDir)
     const libAlias = aliasFor(cwd, libDir)
+    const fallbackUiAlias = `@/${uiDir.replace(/^src\//, '')}`
+    const fallbackLibAlias = `@/${libDir.replace(/^src\//, '')}`
     if (!uiAlias || !libAlias) {
-      p.log.warn(`No \`@/*\` path alias found in tsconfig.json. Components import each other as \`@/${uiDir}/…\`; add the alias or edit "aliases" in ${CONFIG_FILE}.`)
+      p.log.warn(`No \`@/*\` path alias found in tsconfig.json. Components import each other as \`${uiAlias ?? fallbackUiAlias}/…\`; add the alias or edit "aliases" in ${CONFIG_FILE}.`)
     }
     const registry = opts.registry ?? existing?.registry
     const config: Config = {
       css,
-      aliases: { ui: uiAlias ?? `@/${uiDir.replace(/^src\//, '')}`, lib: libAlias ?? `@/${libDir.replace(/^src\//, '')}` },
+      aliases: { ui: uiAlias ?? fallbackUiAlias, lib: libAlias ?? fallbackLibAlias },
       paths: { ui: uiDir, lib: libDir },
       ...(registry ? { registry } : {})
     }
