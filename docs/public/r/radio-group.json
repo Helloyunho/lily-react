@@ -1,0 +1,16 @@
+{
+  "name": "radio-group",
+  "type": "ui",
+  "dependencies": [
+    "@base-ui/react@^1.8.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "radio-group.tsx",
+      "content": "import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group'\nimport { Radio as RadioPrimitive } from '@base-ui/react/radio'\nimport { cn } from '@/registry/lib/utils'\n\nexport function RadioGroup ({ className, ...props }: RadioGroupPrimitive.Props) {\n  return (\n    <RadioGroupPrimitive\n      data-slot='radio-group'\n      className={cn('lily-radio-group-1 flex flex-col gap-3', className)}\n      {...props}\n    />\n  )\n}\n\nexport function RadioGroupItem ({ className, ...props }: Omit<RadioPrimitive.Root.Props, 'children'>) {\n  return (\n    <RadioPrimitive.Root\n      data-slot='radio-group-item'\n      className={cn(\n        'lily-radio-group-item-1 flex aspect-square size-5 shrink-0 cursor-pointer items-center justify-center rounded-full border border-(--text)/24 transition-colors duration-150 outline-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-checked:border-(--text)',\n        className\n      )}\n      {...props}\n    >\n      <RadioPrimitive.Indicator\n        className='lily-radio-group-item-2 size-3 animate-in rounded-full bg-(--text) duration-150 zoom-in-50'\n      />\n    </RadioPrimitive.Root>\n  )\n}\n"
+    }
+  ]
+}

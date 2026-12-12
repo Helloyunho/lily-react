@@ -1,0 +1,22 @@
+---
+title: Slider
+description: 'Select a value from a range by dragging a handle.'
+---
+
+# Slider
+
+Select a value from a range by dragging a handle.
+
+<ComponentPreview name='slider-demo' />
+
+## Installation
+
+<ComponentInstall name='slider' deps={['@base-ui/react']} />
+
+## Usage
+
+```tsx
+import { Slider } from '@/components/ui/slider'
+
+<Slider value={value} onValueChange={(v) => setValue(v as number)} max={100} step={1} className='max-w-xs' />
+```

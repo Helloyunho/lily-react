@@ -1,0 +1,14 @@
+{
+  "name": "card",
+  "type": "ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "card.tsx",
+      "content": "import type { ComponentProps } from 'react'\nimport { cn } from '@/registry/lib/utils'\n\nexport function Card ({ className, children, ...props }: ComponentProps<'div'>) {\n  return (\n    <div data-slot='card' className={cn('flex flex-col gap-5 rounded-3xl bg-(--bg-elevated) p-5', className)} {...props}>\n      {children}\n    </div>\n  )\n}\n\nexport function CardContent ({ className, children, ...props }: ComponentProps<'div'>) {\n  return (\n    <div data-slot='card-content' className={cn('flex flex-col gap-3', className)} {...props}>\n      {children}\n    </div>\n  )\n}\n\nexport function CardDescription ({ className, children, ...props }: ComponentProps<'p'>) {\n  return (\n    <p data-slot='card-description' className={cn('text-sm leading-[1.6] tracking-[-0.39px] text-(--text)/72', className)} {...props}>\n      {children}\n    </p>\n  )\n}\n\nexport function CardFooter ({ className, children, ...props }: ComponentProps<'div'>) {\n  return (\n    <div data-slot='card-footer' className={cn('flex items-center gap-2', className)} {...props}>\n      {children}\n    </div>\n  )\n}\n\nexport function CardHeader ({ className, children, ...props }: ComponentProps<'div'>) {\n  return (\n    <div data-slot='card-header' className={cn('flex flex-col gap-1', className)} {...props}>\n      {children}\n    </div>\n  )\n}\n\nexport function CardTitle ({ className, children, ...props }: ComponentProps<'h3'>) {\n  return (\n    <h3 data-slot='card-title' className={cn('text-base leading-normal font-medium tracking-[-0.48px] text-(--text)', className)} {...props}>\n      {children}\n    </h3>\n  )\n}\n"
+    }
+  ]
+}

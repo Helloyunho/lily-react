@@ -1,0 +1,36 @@
+---
+title: Carousel
+description: 'A draggable, swipeable carousel built on Embla.'
+---
+
+# Carousel
+
+A draggable, swipeable carousel built on Embla.
+
+<ComponentPreview name='carousel-demo' />
+
+## Installation
+
+<ComponentInstall name='carousel' deps={['embla-carousel-react', 'lucide-react']} requires={['button']} />
+
+## Usage
+
+```tsx
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel'
+
+<div className='px-12'>
+  <Carousel className='w-full max-w-xs'>
+    <CarouselContent>
+      {Array.from({ length: 5 }, (_, i) => (
+        <CarouselItem key={i}>
+          <div className='flex aspect-square items-center justify-center rounded-3xl bg-(--text)/5 text-4xl font-semibold tracking-[-2px] text-(--text)/72'>
+            {i + 1}
+          </div>
+        </CarouselItem>
+      ))}
+    </CarouselContent>
+    <CarouselPrevious />
+    <CarouselNext />
+  </Carousel>
+</div>
+```

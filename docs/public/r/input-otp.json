@@ -1,0 +1,16 @@
+{
+  "name": "input-otp",
+  "type": "ui",
+  "dependencies": [
+    "@base-ui/react@^1.8.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "input-otp.tsx",
+      "content": "import type { ComponentProps } from 'react'\nimport { OTPField as InputOTPPrimitive } from '@base-ui/react/otp-field'\nimport { cn } from '@/registry/lib/utils'\n\nexport function InputOTP ({ className, ...props }: InputOTPPrimitive.Root.Props) {\n  return (\n    <InputOTPPrimitive.Root\n      data-slot='input-otp'\n      spellCheck={false}\n      className={cn('flex items-center gap-2 disabled:cursor-not-allowed has-disabled:opacity-50', className)}\n      {...props}\n    />\n  )\n}\n\nexport function InputOTPSlot ({ className, ...props }: InputOTPPrimitive.Input.Props) {\n  return (\n    <InputOTPPrimitive.Input\n      data-slot='input-otp-slot'\n      className={cn('relative text-center flex size-12 items-center justify-center rounded-2xl bg-(--text)/5 text-base font-medium tracking-[-0.39px] transition-colors duration-150 outline-none data-active:z-10 data-active:bg-(--text)/12', className)}\n      {...props}\n    />\n  )\n}\n\nexport function InputOTPSeparator ({ className, children, ...props }: InputOTPPrimitive.Separator.Props) {\n  return (\n    <InputOTPPrimitive.Separator\n      data-slot='input-otp-separator'\n      role='separator'\n      className={cn('flex items-center text-(--text)/40', className)}\n      {...props}\n    >\n      {children ?? <div className='h-px w-2.5 bg-(--text)/24' />}\n    </InputOTPPrimitive.Separator>\n  )\n}\n\nexport function InputOTPGroup ({ className, ...props }: ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot='input-otp-group'\n      className={cn('flex items-center gap-2', className)}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ]
+}

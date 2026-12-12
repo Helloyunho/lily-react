@@ -1,0 +1,46 @@
+---
+title: Stepper
+description: 'A horizontal progress indicator for multi-step flows.'
+---
+
+# Stepper
+
+A horizontal progress indicator for multi-step flows.
+
+<ComponentPreview name='stepper-demo' />
+
+## Usage
+
+Compose `Stepper.Root` (bind the active `step`), a `Stepper.Nav`, and a `Stepper.Item` per step.
+`Stepper.Next` / `Stepper.Previous` drive navigation and disable themselves at the ends.
+
+## Installation
+
+<ComponentInstall name='stepper' deps={[]} requires={['button']} />
+
+## Usage
+
+```tsx
+import { Stepper, StepperDescription, StepperIndicator, StepperItem, StepperNav, StepperNext, StepperPrevious, StepperSeparator, StepperTitle, StepperTrigger } from '@/components/ui/stepper'
+
+<Stepper step={step} onStepChange={setStep}>
+  <div className='flex w-full max-w-xl flex-col gap-8'>
+    <StepperNav>
+      {steps.map((s, i) => (
+        <StepperItem key={s.title} step={i + 1}>
+          <StepperTrigger>
+            <StepperIndicator>{step > i + 1 ? <CheckIcon aria-hidden='true' /> : i + 1}</StepperIndicator>
+            <StepperTitle>{s.title}</StepperTitle>
+            <StepperDescription>{s.description}</StepperDescription>
+          </StepperTrigger>
+          <StepperSeparator />
+        </StepperItem>
+      ))}
+    </StepperNav>
+    <div className='flex justify-between'>
+      <StepperPrevious size='sm'>Back</StepperPrevious>
+      <StepperNext size='sm'>Next</StepperNext>
+    </div>
+  </div>
+</Stepper>
+```

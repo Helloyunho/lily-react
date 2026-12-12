@@ -1,0 +1,16 @@
+{
+  "name": "tags-input",
+  "type": "ui",
+  "dependencies": [
+    "lucide-react@^1.47.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "tags-input.tsx",
+      "content": "import { useState } from 'react'\nimport { XIcon } from 'lucide-react'\nimport { cn } from '@/registry/lib/utils'\n\nexport function TagsInput ({ value: valueProp, defaultValue = [], onValueChange, placeholder = 'Add a tag…', maxTags, disabled = false, className }: {\n  value?: string[]\n  defaultValue?: string[]\n  onValueChange?: (value: string[]) => void\n  placeholder?: string\n  maxTags?: number\n  disabled?: boolean\n  className?: string\n}) {\n  const [internalValue, setInternalValue] = useState(defaultValue)\n  const [input, setInput] = useState('')\n  const value = valueProp ?? internalValue\n  const atMax = maxTags !== undefined && value.length >= maxTags\n\n  const setValue = (next: string[]) => {\n    setInternalValue(next)\n    onValueChange?.(next)\n  }\n\n  function addTag () {\n    const tag = input.trim()\n    if (tag && !atMax && !value.includes(tag)) setValue([...value, tag])\n    setInput('')\n  }\n\n  function removeTag (index: number) {\n    setValue(value.filter((_, i) => i !== index))\n  }\n\n  return (\n    <div\n      data-slot='tags-input'\n      className={cn(\n        'lily-tags-input-1 flex w-full flex-wrap items-center gap-2 rounded-3xl bg-(--text)/5 px-3 py-2 text-sm transition-colors duration-150',\n        !disabled && 'focus-within:bg-(--text)/8',\n        disabled && 'lily-tags-input-2 pointer-events-none opacity-50',\n        className\n      )}\n    >\n      {value.map((tag, index) => (\n        <span\n          key={index}\n          className='lily-tags-input-3 inline-flex items-center gap-1 rounded-full bg-(--text)/12 py-1 ps-3 pe-1.5 text-xs tracking-[-0.3px] text-(--text)/72'\n        >\n          {tag}\n          <button\n            type='button'\n            aria-label={`Remove ${tag}`}\n            onClick={(e) => {\n              e.stopPropagation()\n              removeTag(index)\n            }}\n            className='lily-tags-input-4 inline-flex size-4 cursor-pointer items-center justify-center rounded-full text-(--text)/40 transition-colors duration-100 hover:bg-(--text)/12 hover:text-(--text)'\n          >\n            <XIcon className='lily-tags-input-5 size-3' aria-hidden='true' />\n          </button>\n        </span>\n      ))}\n      <input\n        value={input}\n        onChange={(e) => setInput(e.target.value)}\n        onKeyDown={(e) => {\n          if (e.key === 'Enter' || e.key === ',') {\n            e.preventDefault()\n            addTag()\n          } else if (e.key === 'Backspace' && input === '' && value.length) {\n            removeTag(value.length - 1)\n          }\n        }}\n        onBlur={addTag}\n        disabled={disabled}\n        aria-label='Add a tag'\n        placeholder={atMax ? '' : placeholder}\n        className='lily-tags-input-6 h-7 min-w-24 flex-1 bg-transparent tracking-[-0.39px] outline-none placeholder:text-(--text)/40'\n      />\n    </div>\n  )\n}\n"
+    }
+  ]
+}

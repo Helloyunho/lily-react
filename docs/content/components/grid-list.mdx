@@ -1,0 +1,27 @@
+---
+title: Grid List
+description: 'Composable grid list with the selected Lily design style.'
+---
+
+# Grid List
+
+Composable grid list with the selected Lily design style.
+
+<ComponentPreview name='grid-list-demo' />
+
+## Usage
+
+```tsx
+import { GridList, GridListItem } from '@/components/ui/grid-list'
+
+<div className='w-full max-w-md'>
+  <GridList>
+    {services.map((service) => (
+      <GridListItem key={service.label} media={<service.icon className='size-6' />} onClick={() => setSelected(service.label)}>
+        {service.label}
+      </GridListItem>
+    ))}
+  </GridList>
+  <p role='status' className='px-6 pt-3 text-sm'>{selected ? `${selected} selected` : ''}</p>
+</div>
+```

@@ -1,0 +1,26 @@
+---
+title: Label
+description: 'An accessible label for form controls, built on Base UI.'
+---
+
+# Label
+
+An accessible label for form controls, built on Base UI.
+
+<ComponentPreview name='label-demo' />
+
+## Installation
+
+<ComponentInstall name='label' deps={[]} />
+
+## Usage
+
+```tsx
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+
+<div className='flex max-w-xs flex-col gap-2'>
+  <Label htmlFor='email'>Email</Label>
+  <Input id='email' type='email' placeholder='you@example.com' />
+</div>
+```

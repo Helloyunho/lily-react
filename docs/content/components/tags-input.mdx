@@ -1,0 +1,24 @@
+---
+title: Tags Input
+description: 'Enter a list of tags as removable chips.'
+---
+
+# Tags Input
+
+Enter a list of tags as removable chips.
+
+<ComponentPreview name='tags-input-demo' />
+
+Press <kbd>Enter</kbd> or <kbd>,</kbd> to add a tag, and <kbd>Backspace</kbd> (on an empty field) to remove the last one.
+
+## Installation
+
+<ComponentInstall name='tags-input' deps={['lucide-react']} />
+
+## Usage
+
+```tsx
+import { TagsInput } from '@/components/ui/tags-input'
+
+<TagsInput value={value} onValueChange={setValue} placeholder='Add a tag…' className='max-w-sm' />
+```

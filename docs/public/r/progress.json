@@ -1,0 +1,16 @@
+{
+  "name": "progress",
+  "type": "ui",
+  "dependencies": [
+    "@base-ui/react@^1.8.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "progress.tsx",
+      "content": "import { Progress as ProgressPrimitive } from '@base-ui/react/progress'\nimport { cn } from '@/registry/lib/utils'\n\nexport function Progress ({ className, max = 100, value, ...props }: Omit<ProgressPrimitive.Root.Props, 'children'>) {\n  return (\n    <ProgressPrimitive.Root data-slot='progress' value={value} max={max} {...props}>\n      <ProgressPrimitive.Track\n        className={cn('lily-progress-1 relative h-2 w-full overflow-hidden rounded-full bg-(--text)/8', className)}\n      >\n        <ProgressPrimitive.Indicator\n          data-slot='progress-indicator'\n          className='lily-progress-2 h-full rounded-full bg-(--text) transition-[width] duration-300'\n        />\n      </ProgressPrimitive.Track>\n    </ProgressPrimitive.Root>\n  )\n}\n"
+    }
+  ]
+}

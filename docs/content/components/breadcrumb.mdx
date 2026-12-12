@@ -1,0 +1,30 @@
+---
+title: Breadcrumb
+description: 'Shows the path to the current page in a hierarchy.'
+---
+
+# Breadcrumb
+
+Shows the path to the current page in a hierarchy.
+
+<ComponentPreview name='breadcrumb-demo' />
+
+## Installation
+
+<ComponentInstall name='breadcrumb' deps={['lucide-react']} />
+
+## Usage
+
+```tsx
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem><BreadcrumbLink href='/'>Home</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbLink href='/docs'>Docs</BreadcrumbLink></BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem><BreadcrumbPage>Breadcrumb</BreadcrumbPage></BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```

@@ -1,0 +1,87 @@
+---
+title: Button
+description: A clickable interactive element with the lily click-scale feel.
+---
+
+# Button
+
+A clickable interactive element with the lily click-scale feel.
+
+<ComponentPreview name='button-demo' />
+
+## Installation
+
+<ComponentInstall name='button' deps={['lucide-react']} />
+
+## Usage
+
+```tsx
+import { Button } from '@/components/ui/button'
+
+<Button>Click me</Button>
+```
+
+## Variants
+
+`solid`, `soft` and `ghost` are three weights of the same button — loudest to quietest. Give a screen one `solid` button and let everything else step down from there. `destructive` is a meaning, not a weight, so it sits outside the ladder.
+
+```tsx
+<Button>Solid</Button>
+<Button variant='soft'>Soft</Button>
+<Button variant='ghost'>Ghost</Button>
+<Button variant='destructive'>Destructive</Button>
+```
+
+`ghost` is transparent until hovered, which is what a row of icon buttons needs — with a resting tint, a toolbar of eight reads as eight filled chips.
+
+## Sizes
+
+Icon-only buttons are square and come in the same three steps, so they line up with the text button beside them.
+
+<ComponentPreview name='button-sizes-demo' />
+
+## Loading
+
+`loading` shows a spinner and swallows clicks while an action is in flight.
+
+<ComponentPreview name='button-loading-demo' />
+
+```tsx
+const [saving, setSaving] = useState(false)
+
+async function save () {
+  setSaving(true)
+  await fetch('/api/save', { method: 'POST' })
+  setSaving(false)
+}
+
+<Button loading={saving} onClick={save}>Save changes</Button>
+```
+
+Three things it handles that a hand-rolled `disabled={saving}` does not:
+
+- **The button does not resize.** The label keeps its box and simply stops painting, so the spinner sits on top without the width jumping.
+- **Focus is kept.** A `disabled` button loses focus the moment the action starts, stranding a keyboard user at the top of the page. `loading` uses `aria-disabled` + `aria-busy` instead and swallows the click, so focus stays put and screen readers announce the busy state.
+- **Fast actions do not flash.** The spinner waits `loadingDelay` (150ms) before appearing, so anything that resolves quickly shows nothing at all.
+
+## Link
+
+A `Button` renders as an `<a>` when you pass an `href`.
+
+```tsx
+<Button href='/docs'>Documentation</Button>
+```
+
+## buttonVariants
+
+To make something that is not a `Button` look like one, use `buttonVariants()`.
+
+```tsx
+import { buttonVariants } from '@/components/ui/button'
+
+<a href='/docs' className={buttonVariants({ variant: 'ghost', size: 'sm' })}>Docs</a>
+
+<DialogTrigger className={buttonVariants({ variant: 'soft' })}>Open</DialogTrigger>
+```
+
+It takes the same `variant` and `size` values as the component, plus a `className` that is merged last.

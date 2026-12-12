@@ -1,0 +1,32 @@
+---
+title: Input Group
+description: 'An input paired with inline addons — prefixes, suffixes, icons, or buttons.'
+---
+
+# Input Group
+
+An input paired with inline addons — prefixes, suffixes, icons, or buttons.
+
+<ComponentPreview name='input-group-demo' />
+
+## Installation
+
+<ComponentInstall name='input-group' deps={[]} />
+
+## Usage
+
+```tsx
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
+
+<div className='flex w-full max-w-sm flex-col gap-3'>
+  <InputGroup>
+    <InputGroupAddon>$</InputGroupAddon>
+    <InputGroupInput type='number' placeholder='0.00' />
+    <InputGroupAddon align='inline-end'>USD</InputGroupAddon>
+  </InputGroup>
+  <InputGroup>
+    <InputGroupAddon><SearchIcon aria-hidden='true' /></InputGroupAddon>
+    <InputGroupInput placeholder='Search…' />
+  </InputGroup>
+</div>
+```

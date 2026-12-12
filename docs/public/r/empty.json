@@ -1,0 +1,14 @@
+{
+  "name": "empty",
+  "type": "ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "empty.tsx",
+      "content": "import type { ComponentProps } from 'react'\nimport { cn } from '@/registry/lib/utils'\n\nexport function Empty ({ className, ...props }: ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot='empty'\n      className={cn('flex w-full flex-col items-center justify-center gap-2 rounded-3xl px-6 py-12 text-center', className)}\n      {...props}\n    />\n  )\n}\n\nexport function EmptyDescription ({ className, ...props }: ComponentProps<'p'>) {\n  return (\n    <p\n      data-slot='empty-description'\n      className={cn('max-w-sm text-sm leading-[1.6] tracking-[-0.39px] text-(--text)/56', className)}\n      {...props}\n    />\n  )\n}\n\nexport function EmptyMedia ({ className, ...props }: ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot='empty-media'\n      className={cn('mb-2 flex size-12 items-center justify-center rounded-2xl bg-(--text)/5 text-(--text)/56 [&_svg]:size-6', className)}\n      {...props}\n    />\n  )\n}\n\nexport function EmptyTitle ({ className, ...props }: ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot='empty-title'\n      className={cn('text-base font-medium tracking-[-0.48px]', className)}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ]
+}

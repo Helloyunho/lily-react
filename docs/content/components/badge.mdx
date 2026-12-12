@@ -1,0 +1,54 @@
+---
+title: Badge
+description: 'A small pill for labels, counts, and statuses.'
+---
+
+# Badge
+
+A small pill for labels, counts, and statuses.
+
+<ComponentPreview name='badge-demo' />
+
+## Installation
+
+<ComponentInstall name='badge' deps={[]} />
+
+## Usage
+
+```tsx
+import { Badge } from '@/components/ui/badge'
+
+<div className='flex flex-wrap items-center gap-3'>
+  <Badge>Badge</Badge>
+  <Badge className='bg-(--text) text-(--bg)'>Inverted</Badge>
+  <Badge href='https://github.com/levish0/lily-svelte'>Link</Badge>
+</div>
+```
+
+## Variants
+
+Badges are usually status labels, and status has weight — `deleted` and `draft` should not read
+the same. `solid`, `soft` and `quiet` step down in weight; `destructive` is a meaning, not a
+weight.
+
+`soft` is the default, so a badge you drop in without thinking stays out of the way.
+
+Every level keeps a fill, including `quiet`. Unlike a [Button](/docs/components/button), a badge
+has no hover state to fall back on, so a fill-less pill is just text with unexplained padding —
+in a table cell it stops reading as a status. That is also why `quiet` dims the label as well as
+the fill: moving both axes keeps the step legible when the fills are only three points apart.
+
+## Link
+
+Pass an `href` to render the badge as an anchor. Only then does it pick up a hover treatment, so
+a static status label never looks clickable.
+
+## badgeVariants
+
+To style something that is not a `Badge`, use `badgeVariants()`.
+
+## Sizes and colors
+
+`size` accepts `xs`, `sm`, `md`, and `lg`. `color` accepts `blue`, `teal`, `green`, `red`, `yellow`, and `elephant`. Aquamarine maps `solid` to the reference fill treatment and `soft` to weak, including separate foreground and background colors.
+
+<ComponentPreview name='badge-sizes-demo' />

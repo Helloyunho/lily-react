@@ -1,0 +1,30 @@
+---
+title: Radio Group
+description: 'A set of checkable buttons where only one can be selected at a time.'
+---
+
+# Radio Group
+
+A set of checkable buttons where only one can be selected at a time.
+
+<ComponentPreview name='radio-group-demo' />
+
+## Installation
+
+<ComponentInstall name='radio-group' deps={['@base-ui/react']} />
+
+## Usage
+
+```tsx
+import { Label } from '@/components/ui/label'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+
+<RadioGroup defaultValue='comfortable'>
+  {['default', 'comfortable', 'compact'].map((value) => (
+    <div key={value} className='flex items-center gap-3'>
+      <RadioGroupItem value={value} id={`r-${value}`} />
+      <Label htmlFor={`r-${value}`} className='capitalize'>{value}</Label>
+    </div>
+  ))}
+</RadioGroup>
+```

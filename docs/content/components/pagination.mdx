@@ -1,0 +1,34 @@
+---
+title: Pagination
+description: 'Navigation for splitting content across pages.'
+---
+
+# Pagination
+
+Navigation for splitting content across pages.
+
+<ComponentPreview name='pagination-demo' />
+
+## Installation
+
+<ComponentInstall name='pagination' deps={['lucide-react']} />
+
+## Usage
+
+```tsx
+import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNextButton, PaginationPrevButton } from '@/components/ui/pagination'
+
+<Pagination count={100} perPage={10} defaultPage={1}>
+  {({ pages }) => (
+    <PaginationContent>
+      <PaginationItem><PaginationPrevButton /></PaginationItem>
+      {pages.map((page, i) => (
+        <PaginationItem key={page.type === 'page' ? page.value : `e${i}`}>
+          {page.type === 'ellipsis' ? <PaginationEllipsis /> : <PaginationLink page={page.value} />}
+        </PaginationItem>
+      ))}
+      <PaginationItem><PaginationNextButton /></PaginationItem>
+    </PaginationContent>
+  )}
+</Pagination>
+```

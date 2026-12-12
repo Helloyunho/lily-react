@@ -1,0 +1,41 @@
+---
+title: Select
+description: 'A dropdown for choosing a single value from a list.'
+---
+
+# Select
+
+A dropdown for choosing a single value from a list.
+
+<ComponentPreview name='select-demo' />
+
+## Installation
+
+<ComponentInstall name='select' deps={['@base-ui/react', 'lucide-react']} requires={['separator']} />
+
+## Usage
+
+```tsx
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+
+<Select>
+  <SelectTrigger><SelectValue placeholder='Select a fruit' /></SelectTrigger>
+  <SelectContent>
+    <SelectItem value='Apple'>Apple</SelectItem>
+    <SelectItem value='Banana'>Banana</SelectItem>
+    <SelectItem value='Blueberry'>Blueberry</SelectItem>
+    <SelectItem value='Grapes'>Grapes</SelectItem>
+    <SelectItem value='Pineapple'>Pineapple</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+## Groups
+
+Once a select holds more than a handful of options, group them under headings. `SelectSeparator`
+draws a rule between groups.
+
+<ComponentPreview name='select-group-demo' />
+
+`SelectGroupHeading` is a label, not an option — it is skipped by keyboard navigation and
+announced as the group's name for the items under it.

@@ -1,0 +1,14 @@
+{
+  "name": "shiki",
+  "type": "lib",
+  "dependencies": [
+    "shiki@^4.6.1"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "name": "shiki.ts",
+      "content": "import { createHighlighterCore, type HighlighterCore } from 'shiki/core'\nimport { createJavaScriptRegexEngine } from 'shiki/engine/javascript'\n\n/** Languages available to `<CodeBlock>` — add or remove entries to fit your app. */\nconst langs = [\n  () => import('shiki/langs/javascript.mjs'),\n  () => import('shiki/langs/typescript.mjs'),\n  () => import('shiki/langs/tsx.mjs'),\n  () => import('shiki/langs/html.mjs'),\n  () => import('shiki/langs/css.mjs'),\n  () => import('shiki/langs/json.mjs'),\n  () => import('shiki/langs/bash.mjs')\n]\n\nlet promise: Promise<HighlighterCore> | undefined\n\n/**\n * Lazy shared shiki highlighter for `<CodeBlock>` — fine-grained language and\n * theme imports with the JS regex engine, so only what's listed here ends up\n * in the bundle (and only once, no matter how many code blocks render).\n */\nexport function getHighlighter (): Promise<HighlighterCore> {\n  if (!promise) {\n    promise = createHighlighterCore({\n      themes: [\n        () => import('shiki/themes/github-light-default.mjs'),\n        () => import('shiki/themes/github-dark.mjs')\n      ],\n      langs,\n      engine: createJavaScriptRegexEngine()\n    })\n  }\n  return promise\n}\n"
+    }
+  ]
+}

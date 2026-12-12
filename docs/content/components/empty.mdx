@@ -1,0 +1,28 @@
+---
+title: Empty
+description: 'A placeholder for empty states — icon, title, description, and an action.'
+---
+
+# Empty
+
+A placeholder for empty states — icon, title, description, and an action.
+
+<ComponentPreview name='empty-demo' />
+
+## Installation
+
+<ComponentInstall name='empty' deps={[]} />
+
+## Usage
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Empty, EmptyDescription, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+
+<Empty className='max-w-sm'>
+  <EmptyMedia><InboxIcon aria-hidden='true' /></EmptyMedia>
+  <EmptyTitle>No messages</EmptyTitle>
+  <EmptyDescription>You're all caught up. New messages will show up here.</EmptyDescription>
+  <Button size='sm' variant='soft' className='mt-2'>Refresh</Button>
+</Empty>
+```

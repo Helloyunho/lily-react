@@ -1,0 +1,38 @@
+---
+title: Link
+description: 'An inline anchor with the lily underline animation and safe external-link defaults.'
+---
+
+# Link
+
+An inline anchor with the lily underline animation and safe external-link defaults.
+
+<ComponentPreview name='link-demo' />
+
+`Link` is a plain `<a>` styled with the `.link` utility from the lily base stylesheet — the
+underline grows in from the left on hover instead of appearing at once.
+
+## Installation
+
+<ComponentInstall name='link' deps={[]} />
+
+## Usage
+
+```tsx
+import { Link } from '@/components/ui/link'
+
+<p className='max-w-md text-sm leading-[1.6] tracking-[-0.39px] text-(--text)/72'>
+  lily ships its components as source you copy, so you can read the <Link href='/docs/installation'>installation guide</Link> or browse
+  the source on <Link href='https://github.com/levish0/lily-svelte'>GitHub</Link> — external links open in a new tab on their own.
+</p>
+```
+
+## External links
+
+Any `href` with a scheme (`https://`, `mailto:`, …) or a protocol-relative prefix is treated as
+external: it opens in a new tab with `rel="noopener noreferrer"`. Pass `external` to force either
+way, or set `target` / `rel` yourself to override.
+
+## Colour
+
+`Link` inherits the surrounding text colour. For lists of links, dim them and brighten on hover.

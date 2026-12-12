@@ -1,0 +1,22 @@
+---
+title: Range Calendar
+description: 'A calendar for selecting a start and end date.'
+---
+
+# Range Calendar
+
+A calendar for selecting a start and end date.
+
+<ComponentPreview name='range-calendar-demo' />
+
+## Installation
+
+<ComponentInstall name='range-calendar' deps={['@daypicker/react']} requires={['calendar']} />
+
+## Usage
+
+```tsx
+import { RangeCalendar, type DateRange } from '@/components/ui/range-calendar'
+
+<RangeCalendar selected={range} onSelect={setRange} />
+```

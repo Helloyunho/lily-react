@@ -1,0 +1,15 @@
+{
+  "name": "grid-list",
+  "type": "ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "button",
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "grid-list.tsx",
+      "content": "import { cn } from '@/registry/lib/utils'\nimport { Button } from '@/registry/ui/button'\n\nexport function GridList ({ columns = 3, className, style, ...props }: React.ComponentProps<'ul'> & { columns?: 1 | 2 | 3 }) {\n  return (\n    <ul\n      data-slot='grid-list'\n      className={cn('lily-grid-list-base grid list-none gap-2 p-0', className)}\n      style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, ...style }}\n      {...props}\n    />\n  )\n}\n\nexport function GridListItem ({ className, media, children, ...props }: Omit<React.ComponentProps<typeof Button>, 'media'> & { media?: React.ReactNode }) {\n  return (\n    <li className='min-w-0'>\n      <Button\n        variant='ghost'\n        data-slot='grid-list-item'\n        className={cn('lily-grid-list-item-base h-auto min-h-0 w-full min-w-0 flex-col gap-2 rounded-2xl bg-(--text)/5 px-3 py-3 text-sm font-medium whitespace-normal', className)}\n        {...props}\n      >\n        {media && <span className='lily-grid-list-media flex size-6 items-center justify-center'>{media}</span>}\n        <span>{children}</span>\n      </Button>\n    </li>\n  )\n}\n"
+    }
+  ]
+}

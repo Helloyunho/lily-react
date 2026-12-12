@@ -1,0 +1,17 @@
+{
+  "name": "checkbox",
+  "type": "ui",
+  "dependencies": [
+    "@base-ui/react@^1.8.0",
+    "lucide-react@^1.47.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "checkbox.tsx",
+      "content": "import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox'\nimport { cn } from '@/registry/lib/utils'\nimport { MinusIcon, CheckIcon } from 'lucide-react'\n\nexport function Checkbox ({ className, checked, indeterminate, ...props }: CheckboxPrimitive.Root.Props) {\n  return (\n    <CheckboxPrimitive.Root\n      data-slot='checkbox' className={cn('peer flex size-5 shrink-0 items-center justify-center rounded-md border border-(--text)/24 outline-none transition-colors duration-150 data-checked:border-(--text) data-checked:bg-(--text) data-checked:text-(--bg) disabled:cursor-not-allowed disabled:opacity-50', className)} {...props}\n    >\n      <CheckboxPrimitive.Indicator className='flex items-center justify-center'>\n        {indeterminate\n          ? (\n            <MinusIcon className='size-3.5' aria-hidden='true' />\n            )\n          : (\n            <CheckIcon className='size-3.5' aria-hidden='true' />\n            )}\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  )\n}\n"
+    }
+  ]
+}

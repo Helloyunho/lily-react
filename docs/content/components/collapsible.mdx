@@ -1,0 +1,38 @@
+---
+title: Collapsible
+description: 'An interactive section that expands and collapses.'
+---
+
+# Collapsible
+
+An interactive section that expands and collapses.
+
+<ComponentPreview name='collapsible-demo' />
+
+## Installation
+
+<ComponentInstall name='collapsible' deps={['@base-ui/react']} />
+
+## Usage
+
+```tsx
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
+
+<Collapsible className='flex w-full max-w-sm flex-col'>
+  <div className='flex flex-col gap-2'>
+    <div className='flex items-center justify-between gap-4'>
+      <span className='text-sm font-medium tracking-[-0.39px]'>@example starred 3 repositories</span>
+      <CollapsibleTrigger className='inline-flex size-8 items-center justify-center rounded-xl text-(--text)/40 transition-colors duration-150 hover:bg-(--text)/8 hover:text-(--text)'>
+        <ChevronsUpDownIcon className='size-4' aria-hidden='true' />
+      </CollapsibleTrigger>
+    </div>
+    <div className={row}>@lily/ui</div>
+  </div>
+  <CollapsibleContent>
+    <div className='flex flex-col gap-2 pt-2'>
+      <div className={row}>facebook/react</div>
+      <div className={row}>mui/base-ui</div>
+    </div>
+  </CollapsibleContent>
+</Collapsible>
+```

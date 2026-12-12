@@ -1,0 +1,38 @@
+---
+title: List Row
+description: 'Composable list row with the selected Lily design style.'
+---
+
+# List Row
+
+Composable list row with the selected Lily design style.
+
+<ComponentPreview name='list-row-demo' />
+
+## Usage
+
+For a complete composed screen, see the [Workshop block](/blocks/workshop).
+
+## Usage
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { ListRow } from '@/components/ui/list-row'
+import { Switch } from '@/components/ui/switch'
+
+<div className='w-full max-w-md'>
+  <div className='overflow-hidden rounded-[20px] bg-(--bg-elevated) py-2'>
+    <ListRow
+      title='Class reminders'
+      description='Get a reminder before your class'
+      leading={<BellIcon className='size-6' />}
+      trailing={<Switch aria-label='Class reminders' checked={reminder} onCheckedChange={setReminder} />}
+    />
+    <ListRow
+      title='Drawing class'
+      description='Sunday · North Studio'
+      trailing={<Button size='sm' variant='soft' onClick={() => setSaved(!saved)}>{saved ? 'Saved' : 'Save'}</Button>}
+    />
+  </div>
+</div>
+```

@@ -1,0 +1,47 @@
+---
+title: Menubar
+description: 'A horizontal bar of dropdown menus, like a desktop app menu.'
+---
+
+# Menubar
+
+A horizontal bar of dropdown menus, like a desktop app menu.
+
+<ComponentPreview name='menubar-demo' />
+
+## Installation
+
+<ComponentInstall name='menubar' deps={['@base-ui/react']} />
+
+## Usage
+
+```tsx
+import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarShortcut, MenubarTrigger } from '@/components/ui/menubar'
+
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>New Tab <MenubarShortcut>⌘T</MenubarShortcut></MenubarItem>
+      <MenubarItem>New Window <MenubarShortcut>⌘N</MenubarShortcut></MenubarItem>
+      <MenubarSeparator />
+      <MenubarItem>Share</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+  <MenubarMenu>
+    <MenubarTrigger>Edit</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>Undo <MenubarShortcut>⌘Z</MenubarShortcut></MenubarItem>
+      <MenubarItem>Redo <MenubarShortcut>⇧⌘Z</MenubarShortcut></MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+  <MenubarMenu>
+    <MenubarTrigger>View</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>Reload</MenubarItem>
+      <MenubarSeparator />
+      <MenubarItem variant='destructive'>Reset</MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```

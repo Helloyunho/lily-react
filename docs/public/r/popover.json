@@ -1,0 +1,16 @@
+{
+  "name": "popover",
+  "type": "ui",
+  "dependencies": [
+    "@base-ui/react@^1.8.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "popover.tsx",
+      "content": "import { Popover as PopoverPrimitive } from '@base-ui/react/popover'\nimport { cn } from '@/registry/lib/utils'\n\nexport function Popover ({ ...props }: PopoverPrimitive.Root.Props) {\n  return (\n    <PopoverPrimitive.Root {...props} />\n  )\n}\n\nexport function PopoverTrigger ({ ...props }: PopoverPrimitive.Trigger.Props) {\n  return (\n    <PopoverPrimitive.Trigger data-slot='popover-trigger' {...props} />\n  )\n}\n\nexport function PopoverContent ({ className, sideOffset = 6, align = 'center', portalProps, children, ...props }: PopoverPrimitive.Popup.Props & {\n  align?: PopoverPrimitive.Positioner.Props['align']\n  sideOffset?: PopoverPrimitive.Positioner.Props['sideOffset']\n  portalProps?: PopoverPrimitive.Portal.Props\n}) {\n  return (\n    <PopoverPrimitive.Portal {...portalProps}>\n      <PopoverPrimitive.Positioner sideOffset={sideOffset} align={align}>\n        <PopoverPrimitive.Popup data-slot='popover-content' className={cn('lily-popover-content-1 z-50 w-72 origin-(--transform-origin) rounded-3xl bg-(--bg-elevated) p-5 shadow-lg outline-none data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95', className)} {...props}>\n          <PopoverPrimitive.Viewport>\n            {children}\n          </PopoverPrimitive.Viewport>\n        </PopoverPrimitive.Popup>\n      </PopoverPrimitive.Positioner>\n    </PopoverPrimitive.Portal>\n  )\n}\n"
+    }
+  ]
+}

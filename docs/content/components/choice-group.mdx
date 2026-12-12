@@ -1,0 +1,26 @@
+---
+title: Choice Group
+description: 'Composable choice group with the selected Lily design style.'
+---
+
+# Choice Group
+
+Composable choice group with the selected Lily design style.
+
+<ComponentPreview name='choice-group-demo' />
+
+## Large
+
+<ComponentPreview name='choice-group-large-demo' />
+
+## Usage
+
+```tsx
+import { ChoiceGroup, ChoiceGroupItem } from '@/components/ui/choice-group'
+
+<ChoiceGroup value={value} onValueChange={(v) => setValue(v as string)} aria-label='Period'>
+  <ChoiceGroupItem value='daily'>Daily</ChoiceGroupItem>
+  <ChoiceGroupItem value='weekly'>Weekly</ChoiceGroupItem>
+  <ChoiceGroupItem value='monthly'>Monthly</ChoiceGroupItem>
+</ChoiceGroup>
+```

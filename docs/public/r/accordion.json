@@ -1,0 +1,17 @@
+{
+  "name": "accordion",
+  "type": "ui",
+  "dependencies": [
+    "@base-ui/react@^1.8.0",
+    "lucide-react@^1.47.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "accordion.tsx",
+      "content": "import { cn } from '@/registry/lib/utils'\nimport { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'\nimport { ChevronDownIcon } from 'lucide-react'\n\nexport function Accordion ({ children, className, ...props }: AccordionPrimitive.Root.Props) {\n  return (\n    <AccordionPrimitive.Root data-slot='accordion' className={cn('flex w-full flex-col', className)} {...props}>\n      {children}\n    </AccordionPrimitive.Root>\n  )\n}\n\nexport function AccordionTrigger ({ children, className, ...props }: AccordionPrimitive.Trigger.Props) {\n  return (\n    <AccordionPrimitive.Header className='flex'>\n      <AccordionPrimitive.Trigger\n        data-slot='accordion-trigger'\n        className={cn(\n          'group/accordion flex flex-1 items-center justify-between gap-4 py-4 text-left text-sm font-medium tracking-[-0.39px] outline-none transition-colors duration-150 hover:text-(--text)/72 active:transform-none disabled:pointer-events-none disabled:opacity-50',\n          className\n        )}\n        {...props}\n      >\n        {children}\n        <ChevronDownIcon className='size-4 shrink-0 text-(--text)/40 transition-transform duration-200 ease-out group-aria-expanded/accordion:rotate-180' aria-hidden='true' />\n      </AccordionPrimitive.Trigger>\n    </AccordionPrimitive.Header>\n  )\n}\n\nexport function AccordionItem ({ children, className, ...props }: AccordionPrimitive.Item.Props) {\n  return (\n    <AccordionPrimitive.Item data-slot='accordion-item' className={cn('border-b border-(--text)/8', className)} {...props}>\n      {children}\n    </AccordionPrimitive.Item>\n  )\n}\n\nexport function AccordionContent ({ children, className, ...props }: AccordionPrimitive.Panel.Props) {\n  return (\n    <AccordionPrimitive.Panel\n      data-slot='accordion-content'\n      className='overflow-hidden data-closed:animate-accordion-up data-open:animate-accordion-down'\n      {...props}\n    >\n      <div className={\n        cn('pb-4 text-sm leading-[1.6] tracking-[-0.39px] text-(--text)/72', className)\n      }\n      >\n        {children}\n      </div>\n    </AccordionPrimitive.Panel>\n  )\n}\n"
+    }
+  ]
+}

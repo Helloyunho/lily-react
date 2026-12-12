@@ -1,0 +1,14 @@
+{
+  "name": "list-row",
+  "type": "ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "list-row.tsx",
+      "content": "import { cn } from '@/registry/lib/utils'\n\nconst densities = {\n  compact: 'py-2 lily-list-row-compact',\n  default: 'py-2.5 lily-list-row-default',\n  comfortable: 'py-3 lily-list-row-comfortable'\n}\n\nexport function ListRow ({ className, title, description, leading, trailing, children, density = 'default', ...props }: Omit<React.ComponentProps<'div'>, 'title'> & {\n  title?: React.ReactNode\n  description?: React.ReactNode\n  leading?: React.ReactNode\n  trailing?: React.ReactNode\n  density?: 'compact' | 'default' | 'comfortable'\n}) {\n  return (\n    <div data-slot='list-row' className={cn('lily-list-row-root flex w-full items-center gap-3 px-4', densities[density], className)} {...props}>\n      {leading && <div className='shrink-0'>{leading}</div>}\n      <div className='min-w-0 flex-1'>\n        {title && <div className='lily-list-row-title text-base leading-normal font-medium'>{title}</div>}\n        {description && <div className='lily-list-row-description mt-1 text-sm text-(--text)/56'>{description}</div>}\n        {children}\n      </div>\n      {trailing && <div className='shrink-0'>{trailing}</div>}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

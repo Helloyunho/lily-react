@@ -1,0 +1,30 @@
+---
+title: Spinner
+description: 'A monochrome loading indicator that spins.'
+---
+
+# Spinner
+
+A monochrome loading indicator that spins.
+
+<ComponentPreview name='spinner-demo' />
+
+## Installation
+
+<ComponentInstall name='spinner' deps={[]} />
+
+## Usage
+
+```tsx
+import { Spinner } from '@/components/ui/spinner'
+
+<div className='flex items-center gap-6'>
+  <Spinner className='size-4' />
+  <Spinner className='size-6' />
+  <Spinner className='size-8 border-[3px]' />
+</div>
+```
+
+## Usage
+
+Size and stroke are controlled with utility classes — `size-*` for the diameter and `border-*` for the stroke width.

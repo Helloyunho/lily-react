@@ -1,0 +1,16 @@
+{
+  "name": "tabs",
+  "type": "ui",
+  "dependencies": [
+    "@base-ui/react@^1.8.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "tabs.tsx",
+      "content": "import { createContext, useContext } from 'react'\nimport { Tabs as TabsPrimitive } from '@base-ui/react/tabs'\nimport { cn } from '@/registry/lib/utils'\n\ntype TabsPresentation = { variant: 'default' | 'segmented', size: 'sm' | 'lg' }\n\nconst TabsContext = createContext<TabsPresentation>({ variant: 'default', size: 'sm' })\n\nexport function Tabs ({ className, variant = 'default', size = 'sm', ...props }: TabsPrimitive.Root.Props & Partial<TabsPresentation>) {\n  return (\n    <TabsContext.Provider value={{ variant, size }}>\n      <TabsPrimitive.Root\n        data-slot='tabs'\n        className={cn('lily-tabs-1 flex flex-col gap-3', className)}\n        {...props}\n      />\n    </TabsContext.Provider>\n  )\n}\n\nexport function TabsList ({ className, ...props }: TabsPrimitive.List.Props) {\n  const { variant, size } = useContext(TabsContext)\n  return (\n    <TabsPrimitive.List\n      data-slot='tabs-list'\n      className={cn(\n        variant === 'segmented'\n          ? 'lily-tabs-list-segmented inline-flex w-fit items-center gap-1 rounded-3xl bg-(--text)/5 p-1'\n          : 'lily-tabs-list-1 inline-flex w-fit items-center gap-1 rounded-3xl bg-(--text)/5 p-1',\n        variant === 'segmented' && size === 'lg' && 'lily-tabs-list-segmented-large p-1',\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function TabsTrigger ({ className, ...props }: TabsPrimitive.Tab.Props) {\n  const { variant, size } = useContext(TabsContext)\n  return (\n    <TabsPrimitive.Tab\n      data-slot='tabs-trigger'\n      className={cn(\n        variant === 'segmented'\n          ? 'lily-tabs-trigger-segmented inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-1.5 text-sm tracking-[-0.39px] whitespace-nowrap text-(--text)/56 transition-colors duration-150 outline-none hover:text-(--text) disabled:pointer-events-none disabled:opacity-50 data-active:bg-(--bg-elevated) data-active:font-medium data-active:text-(--text) data-active:shadow-sm'\n          : 'lily-tabs-trigger-1 inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-1.5 text-sm tracking-[-0.39px] whitespace-nowrap text-(--text)/56 transition-colors duration-150 outline-none hover:text-(--text) disabled:pointer-events-none disabled:opacity-50 data-active:bg-(--bg-elevated) data-active:font-medium data-active:text-(--text) data-active:shadow-sm',\n        variant === 'segmented' && size === 'lg' && 'lily-tabs-trigger-segmented-large px-5 py-2 text-base',\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function TabsContent ({ className, ...props }: TabsPrimitive.Panel.Props) {\n  return (\n    <TabsPrimitive.Panel\n      data-slot='tabs-content'\n      className={cn('outline-none', className)}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ]
+}

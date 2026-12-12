@@ -1,0 +1,16 @@
+{
+  "name": "choice-group",
+  "type": "ui",
+  "dependencies": [
+    "@base-ui/react@^1.8.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "choice-group.tsx",
+      "content": "import { useContext, useState, createContext, useEffect } from 'react'\nimport { RadioGroup } from '@base-ui/react/radio-group'\nimport { Radio } from '@base-ui/react/radio'\nimport { cn } from '@/registry/lib/utils'\n\nconst ChoiceGroupContext = createContext<{\n  size: 'sm' | 'lg'\n  setSize: (size: 'sm' | 'lg') => void\n}>({\n      size: 'sm',\n      setSize: () => {}\n    })\n\nconst useChoiceGroupContext = () => {\n  const context = useContext(ChoiceGroupContext)\n  if (!context) {\n    throw new Error('useChoiceGroupContext must be used within a ChoiceGroupContextProvider')\n  }\n  return context\n}\n\nexport function ChoiceGroup ({ ...props }: RadioGroup.Props & { size?: 'sm' | 'lg' }) {\n  const [size, setSize] = useState<'sm' | 'lg'>('sm')\n  return (\n    <ChoiceGroupContext.Provider value={{ size, setSize }}>\n      <ChoiceGroupInner {...props} />\n    </ChoiceGroupContext.Provider>\n  )\n}\n\nfunction ChoiceGroupInner ({ className, size = 'sm', ...props }: RadioGroup.Props & { size?: 'sm' | 'lg' }) {\n  const { setSize } = useChoiceGroupContext()\n  useEffect(() => {\n    setSize(size)\n  }, [size, setSize])\n\n  return (\n    <RadioGroup\n      data-slot='choice-group' className={cn(\n        'lily-choice-group-base inline-flex w-fit max-w-full items-stretch gap-1 rounded-3xl bg-(--text)/5 p-1',\n        size === 'lg' && 'lily-choice-group-large p-1',\n        className\n      )} {...props}\n    />\n  )\n}\n\nexport function ChoiceGroupItem ({ className, ...props }: Radio.Root.Props) {\n  const { size } = useChoiceGroupContext()\n  return (\n    <Radio.Root\n      nativeButton\n      render={(buttonProps) => (\n        <label>\n          <button {...buttonProps} />\n        </label>\n      )}\n      data-slot='choice-group-item' className={cn(\n        'lily-choice-group-item-base inline-flex flex-1 items-center justify-center rounded-full px-4 py-1.5 text-sm whitespace-nowrap text-(--text)/56 outline-none disabled:pointer-events-none disabled:opacity-50 data-checked:bg-(--bg-elevated) data-checked:font-medium data-checked:text-(--text) data-checked:shadow-sm',\n        size === 'lg' && 'lily-choice-group-item-large px-5 py-2 text-base',\n        className\n      )} {...props}\n    />\n  )\n}\n"
+    }
+  ]
+}

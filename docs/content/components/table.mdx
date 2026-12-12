@@ -1,0 +1,43 @@
+---
+title: Table
+description: 'A responsive table for displaying tabular data.'
+---
+
+# Table
+
+A responsive table for displaying tabular data.
+
+<ComponentPreview name='table-demo' />
+
+## Installation
+
+<ComponentInstall name='table' deps={[]} />
+
+## Usage
+
+```tsx
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+
+<div className='w-full max-w-lg'>
+  <Table>
+    <TableHeader>
+      <TableRow>
+        <TableHead>Invoice</TableHead>
+        <TableHead>Status</TableHead>
+        <TableHead>Method</TableHead>
+        <TableHead className='text-right'>Amount</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      {invoices.map((row) => (
+        <TableRow key={row.invoice}>
+          <TableCell className='font-medium'>{row.invoice}</TableCell>
+          <TableCell>{row.status}</TableCell>
+          <TableCell>{row.method}</TableCell>
+          <TableCell className='text-right'>{row.amount}</TableCell>
+        </TableRow>
+      ))}
+    </TableBody>
+  </Table>
+</div>
+```

@@ -1,0 +1,14 @@
+{
+  "name": "sonner",
+  "type": "ui",
+  "dependencies": [
+    "sonner@^2.0.8"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "name": "sonner.tsx",
+      "content": "import { Toaster as Sonner, type ToasterProps } from 'sonner'\n\nexport { toast } from 'sonner'\n\n// Pass `theme='dark'` / `'light'` to follow your own theme switch; the default follows the OS.\nexport function Toaster ({ ...props }: ToasterProps) {\n  return (\n    <Sonner\n      className='toaster group'\n      style={{\n        '--normal-bg': 'var(--bg-elevated)',\n        '--normal-text': 'var(--text)',\n        '--normal-border': 'transparent',\n        '--border-radius': '1.5rem',\n        fontFamily: 'inherit'\n      } as React.CSSProperties}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ]
+}

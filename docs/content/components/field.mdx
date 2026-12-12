@@ -1,0 +1,51 @@
+---
+title: Field
+description: 'A form field wrapper — label, control, description, and error message.'
+---
+
+# Field
+
+A form field wrapper — label, control, description, and error message.
+
+<ComponentPreview name='field-demo' />
+
+Compose `Field` with `FieldLabel`, your control, and either `FieldDescription` or `FieldError`.
+Wrap several fields in a `FieldGroup` for consistent spacing.
+
+## Installation
+
+<ComponentInstall name='field' deps={[]} requires={['separator']} />
+
+## Usage
+
+```tsx
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+
+<FieldGroup className='w-full max-w-sm'>
+  <Field>
+    <FieldLabel htmlFor='field-email'>Email</FieldLabel>
+    <Input id='field-email' type='email' placeholder='you@example.com' />
+    <FieldDescription>We'll never share your email.</FieldDescription>
+  </Field>
+  <Field>
+    <FieldLabel htmlFor='field-username'>Username</FieldLabel>
+    <Input id='field-username' placeholder='example' aria-invalid='true' />
+    <FieldError>This username is already taken.</FieldError>
+  </Field>
+</FieldGroup>
+```
+
+## Fieldset
+
+Group related fields in a `FieldSet` with a `FieldLegend`. Both are plain HTML `<fieldset>` /
+`<legend>` elements, so screen readers announce the legend before each control inside.
+
+<ComponentPreview name='field-set-demo' />
+
+## Separator
+
+`FieldSeparator` draws a divider between fields, optionally with a short label on the line.
+
+The label covers the line with the page background. Inside a card or dialog, repaint it with the
+surface colour.

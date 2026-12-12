@@ -1,0 +1,17 @@
+{
+  "name": "range-calendar",
+  "type": "ui",
+  "dependencies": [
+    "@daypicker/react@^10.0.1"
+  ],
+  "registryDependencies": [
+    "calendar",
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "range-calendar.tsx",
+      "content": "import type { DateRange } from '@daypicker/react'\nimport { Calendar, CalendarDayButton } from '@/registry/ui/calendar'\nimport { cn } from '@/registry/lib/utils'\n\nexport type { DateRange }\n\ntype RangeCalendarProps = Omit<React.ComponentProps<typeof Calendar>, 'mode' | 'selected' | 'onSelect' | 'required'> & {\n  selected?: DateRange\n  onSelect?: (range: DateRange | undefined) => void\n}\n\n// Endpoints are solid, the days between sit on a soft band that joins them.\nexport function RangeCalendar ({ className, classNames, components, locale, ...props }: RangeCalendarProps) {\n  return (\n    <Calendar\n      mode='range'\n      locale={locale}\n      data-slot='range-calendar'\n      className={cn('lily-range-calendar-1', className)}\n      classNames={{\n        day: 'relative size-9 p-0 text-center',\n        range_start: 'rounded-l-2xl bg-(--text)/8',\n        range_middle: 'bg-(--text)/8',\n        range_end: 'rounded-r-2xl bg-(--text)/8',\n        ...classNames\n      }}\n      components={{\n        DayButton: (dayProps) => (\n          <CalendarDayButton\n            locale={locale}\n            {...dayProps}\n            className={cn(\n              // middle days stay on the band instead of going solid\n              'data-range-middle:data-selected:bg-transparent data-range-middle:data-selected:font-normal data-range-middle:data-selected:text-(--text)',\n              dayProps.className\n            )}\n          />\n        ),\n        ...components\n      }}\n      {...(props as object)}\n    />\n  )\n}\n"
+    }
+  ]
+}

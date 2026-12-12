@@ -1,0 +1,14 @@
+{
+  "name": "link",
+  "type": "ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "link.tsx",
+      "content": "import { cn } from '@/registry/lib/utils'\n\n// anything with a scheme or a protocol-relative prefix leaves the site\nconst externalPattern = /^(?:[a-z][a-z0-9+.-]*:|\\/\\/)/i\n\n// `.link` is the animated underline from the lily base stylesheet\nexport function Link ({ className, href, target, rel, external, ...props }: React.ComponentProps<'a'> & {\n  /** Force external-link handling; by default it is inferred from `href`. */\n  external?: boolean\n}) {\n  const isExternal = external ?? externalPattern.test(href ?? '')\n  return (\n    <a\n      data-slot='link'\n      href={href}\n      target={target ?? (isExternal ? '_blank' : undefined)}\n      rel={rel ?? (isExternal ? 'noopener noreferrer' : undefined)}\n      className={cn('link font-medium', className)}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ]
+}

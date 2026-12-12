@@ -1,0 +1,18 @@
+{
+  "name": "date-picker",
+  "type": "ui",
+  "dependencies": [
+    "lucide-react@^1.47.0"
+  ],
+  "registryDependencies": [
+    "calendar",
+    "popover",
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "date-picker.tsx",
+      "content": "import { useState } from 'react'\nimport { CalendarDaysIcon } from 'lucide-react'\nimport { cn } from '@/registry/lib/utils'\nimport { Popover, PopoverTrigger, PopoverContent } from '@/registry/ui/popover'\nimport { Calendar } from '@/registry/ui/calendar'\n\nconst formatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' })\n\nexport function DatePicker ({ value: valueProp, defaultValue, onValueChange, placeholder = 'Pick a date', disabled = false, className }: {\n  value?: Date\n  defaultValue?: Date\n  onValueChange?: (value: Date | undefined) => void\n  placeholder?: string\n  disabled?: boolean\n  className?: string\n}) {\n  const [internalValue, setInternalValue] = useState<Date | undefined>(defaultValue)\n  const [open, setOpen] = useState(false)\n  const value = valueProp ?? internalValue\n\n  return (\n    <Popover open={open} onOpenChange={setOpen}>\n      <PopoverTrigger\n        render={(props) => (\n          <button\n            {...props}\n            type='button'\n            disabled={disabled}\n            data-slot='date-picker'\n            className={cn(\n              'lily-date-picker-1 inline-flex h-10 w-60 cursor-pointer items-center gap-2.5 rounded-3xl bg-(--text)/5 px-4 text-left text-sm tracking-[-0.39px] transition-colors duration-150 outline-none hover:bg-(--text)/8 disabled:pointer-events-none disabled:opacity-50',\n              !value && 'text-(--text)/40',\n              className\n            )}\n          >\n            <CalendarDaysIcon className='lily-date-picker-2 size-4 shrink-0 text-(--text)/40' aria-hidden='true' />\n            {value ? formatter.format(value) : placeholder}\n          </button>\n        )}\n      />\n      <PopoverContent className='lily-date-picker-3 w-auto p-0' align='start'>\n        <Calendar\n          mode='single'\n          selected={value}\n          onSelect={(next) => {\n            setInternalValue(next)\n            onValueChange?.(next)\n            setOpen(false)\n          }}\n          className='lily-date-picker-4 bg-transparent'\n        />\n      </PopoverContent>\n    </Popover>\n  )\n}\n"
+    }
+  ]
+}

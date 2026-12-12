@@ -1,0 +1,16 @@
+{
+  "name": "breadcrumb",
+  "type": "ui",
+  "dependencies": [
+    "lucide-react@^1.47.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "breadcrumb.tsx",
+      "content": "import type { ComponentProps, ElementType } from 'react'\nimport { cn } from '@/registry/lib/utils'\nimport { EllipsisIcon, ChevronRightIcon } from 'lucide-react'\n\nexport function Breadcrumb ({ className, children, ...props }: ComponentProps<'nav'>) {\n  return (\n    <nav data-slot='breadcrumb' className={cn('text-sm tracking-[-0.39px]', className)} {...props}>\n      {children}\n    </nav>\n  )\n}\n\nexport function BreadcrumbEllipsis ({ className, ...props }: Omit<ComponentProps<'span'>, 'children'>) {\n  return (\n    <span data-slot='breadcrumb-ellipsis' role='presentation' aria-hidden='true' className={cn('flex size-5 items-center justify-center', className)} {...props}>\n      <EllipsisIcon className='size-4' aria-hidden='true' />\n      <span className='sr-only'>More</span>\n    </span>\n  )\n}\n\nexport function BreadcrumbItem ({ className, children, ...props }: ComponentProps<'li'>) {\n  return (\n    <li data-slot='breadcrumb-item' className={cn('inline-flex items-center gap-1.5', className)} {...props}>\n      {children}\n    </li>\n  )\n}\n\nexport function BreadcrumbLink ({ className, href, Child, children, ...props }: ComponentProps<'a'> & {\n  Child?: ElementType<ComponentProps<'a'>>\n}) {\n  const childProps = {\n    'data-slot': 'breadcrumb-link',\n    className: cn('transition-colors duration-150 hover:text-(--text)', className),\n    href,\n    ...props\n  }\n\n  return (\n    (Child ? <Child {...childProps} /> : <a {...childProps}>{children}</a>)\n  )\n}\n\nexport function BreadcrumbList ({ className, children, ...props }: ComponentProps<'ol'>) {\n  return (\n    <ol data-slot='breadcrumb-list' className={cn('flex flex-wrap items-center gap-1.5 wrap-break-word text-(--text)/56', className)} {...props}>\n      {children}\n    </ol>\n  )\n}\n\nexport function BreadcrumbPage ({ className, children, ...props }: ComponentProps<'span'>) {\n  return (\n    <span data-slot='breadcrumb-page' role='link' aria-disabled='true' aria-current='page' className={cn('font-medium text-(--text)', className)} {...props}>\n      {children}\n    </span>\n  )\n}\n\nexport function BreadcrumbSeparator ({ className, children, ...props }: ComponentProps<'li'>) {\n  return (\n    <li data-slot='breadcrumb-separator' role='presentation' aria-hidden='true' className={cn('text-(--text)/40 [&>svg]:size-3.5', className)} {...props}>\n      {children ?? <ChevronRightIcon aria-hidden='true' />}\n    </li>\n  )\n}\n"
+    }
+  ]
+}

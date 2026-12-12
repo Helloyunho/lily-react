@@ -1,0 +1,35 @@
+---
+title: Table of Contents
+description: 'A scroll-spy outline with a proximity-focus animation — the active heading blooms.'
+---
+
+# Table of Contents
+
+A scroll-spy outline with a proximity-focus animation — the active heading blooms.
+
+<ComponentPreview name='toc-demo' />
+
+As you scroll, the heading you're reading grows and brightens while neighbours shrink and fade —
+the same focus motion used in this site's own "On this page" sidebar.
+
+## Installation
+
+<ComponentInstall name='toc' deps={[]} />
+
+## Usage
+
+```tsx
+import { Toc } from '@/components/ui/toc'
+
+<div className='flex w-full max-w-xl gap-6'>
+  <div ref={setScroller} className='no-scrollbar h-64 flex-1 overflow-y-auto rounded-3xl bg-(--bg-elevated) p-5'>
+    {sections.map((s) => (
+      <div key={s.id}>
+        <h3 id={s.id} className='scroll-mt-5 text-base font-medium tracking-[-0.48px]'>{s.title}</h3>
+        <p className='mt-2 mb-6 text-sm leading-[1.7] tracking-[-0.39px] text-(--text)/56'>{filler}</p>
+      </div>
+    ))}
+  </div>
+  <Toc toc={toc} root={scroller} offset={32} title='' numbered className='w-36 shrink-0 self-center' />
+</div>
+```

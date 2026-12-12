@@ -1,0 +1,29 @@
+---
+title: Code Block
+description: 'A syntax-highlighted code block with copy-to-clipboard, powered by shiki.'
+---
+
+# Code Block
+
+A syntax-highlighted code block with copy-to-clipboard, powered by shiki.
+
+<ComponentPreview name='code-block-demo' />
+
+## Installation
+
+<ComponentInstall name='code-block' deps={['shiki', 'lucide-react']} requires={['tooltip']} />
+
+## Usage
+
+```tsx
+import { CodeBlock } from '@/components/ui/code-block'
+
+<div className='flex w-full max-w-md flex-col gap-4'>
+  <CodeBlock code={code} lang='tsx' />
+  <CodeBlock variant='secondary' code='pnpm add clsx tailwind-merge' lang='bash' />
+</div>
+```
+
+## Usage
+
+The code is highlighted client-side with [shiki](https://shiki.style) in both light and dark themes; until the highlighter loads (and for languages that aren't loaded), the block renders as plain text, so nothing jumps or breaks.

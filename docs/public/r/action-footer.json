@@ -1,0 +1,14 @@
+{
+  "name": "action-footer",
+  "type": "ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "action-footer.tsx",
+      "content": "import { cn } from '@/registry/lib/utils'\n\nexport function ActionFooter ({ className, children, supporting, sticky = false, ...props }: React.ComponentProps<'div'> & {\n  supporting?: React.ReactNode\n  sticky?: boolean\n}) {\n  return (\n    <div\n      data-slot='action-footer'\n      className={cn(\n        'lily-action-footer-root flex flex-col gap-3 bg-transparent px-4 pt-4 pb-[max(16px,env(safe-area-inset-bottom))]',\n        sticky && 'sticky bottom-0 z-20 bg-(--bg)',\n        className\n      )}\n      {...props}\n    >\n      {supporting}\n      <div className='lily-action-footer-actions flex items-center gap-2 [&>*]:flex-1'>\n        {children}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

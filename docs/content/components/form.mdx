@@ -1,0 +1,61 @@
+---
+title: Form
+description: 'Formsnap and Superforms bindings for lily''s Field parts.'
+---
+
+# Form
+
+Formsnap and Superforms bindings for lily's Field parts.
+
+<ComponentPreview name='form-demo' />
+
+## Installation
+
+<ComponentInstall name='form' deps={['react-hook-form']} requires={['button', 'field']} />
+
+## Usage
+
+```tsx
+import { toast } from '@/components/ui/sonner'
+import { Form, FormButton, FormControl, FormDescription, FormField, FormFieldErrors, FormItem, FormLabel } from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+
+<Form {...form}>
+  <form
+    className='flex w-full max-w-sm flex-col gap-5'
+    onSubmit={form.handleSubmit(
+      (values) => toast.success(`Saved as ${values.username}`),
+      () => toast.error('Please fix the errors in the form.')
+    )}
+  >
+    <FormField
+      control={form.control}
+      name='username'
+      rules={{
+        minLength: { value: 2, message: 'Use at least 2 characters.' },
+        maxLength: { value: 50, message: 'Use at most 50 characters.' }
+      }}
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel>Username</FormLabel>
+          <FormControl><Input placeholder='lily' {...field} /></FormControl>
+          <FormDescription>This is your public display name.</FormDescription>
+          <FormFieldErrors />
+        </FormItem>
+      )}
+    />
+    <FormButton className='w-fit'>Save</FormButton>
+  </form>
+</Form>
+```
+
+## Usage
+
+Define the schema.
+
+Validate in <code>load</code> and in an action.
+
+Build the form.
+
+`Form.Control` hands you `props` — `name`, `id` and the accessibility attributes — to spread on
+whichever input you use. `Form.Label` is linked to it automatically.

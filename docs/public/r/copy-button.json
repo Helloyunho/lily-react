@@ -1,0 +1,18 @@
+{
+  "name": "copy-button",
+  "type": "ui",
+  "dependencies": [
+    "lucide-react@^1.47.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "use-clipboard",
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "copy-button.tsx",
+      "content": "import { CheckIcon, ClipboardIcon, XIcon } from 'lucide-react'\nimport { cn } from '@/registry/lib/utils'\nimport { useClipboard } from '@/registry/lib/use-clipboard'\nimport { Button } from '@/registry/ui/button'\n\nexport type CopyButtonProps = Omit<React.ComponentProps<typeof Button>, 'href' | 'type'> & {\n  /** The text written to the clipboard. */\n  text: string\n  /** Replaces the default copy icon in the idle state. */\n  icon?: React.ReactNode\n  /** ms the check / cross stays before returning to the idle icon. Defaults to 2000. */\n  delay?: number\n  onCopy?: (status: 'success' | 'failure' | undefined) => void\n}\n\nexport function CopyButton ({ text, icon, delay, variant = 'ghost', size, onCopy, onClick, className, children, ...props }: CopyButtonProps) {\n  const clipboard = useClipboard(delay)\n  // icon-only unless there is a label to sit next to the icon\n  const resolvedSize = size ?? (children ? 'default' : 'icon')\n  const label = clipboard.status === 'success' ? 'Copied' : clipboard.status === 'failure' ? 'Failed to copy' : 'Copy'\n\n  return (\n    <Button\n      variant={variant}\n      size={resolvedSize}\n      data-slot='copy-button'\n      data-status={clipboard.status}\n      aria-label={children ? undefined : label}\n      className={cn('lily-copy-button-1 gap-2 [&_svg]:size-4', className)}\n      onClick={async (e) => {\n        onClick?.(e as never)\n        onCopy?.(await clipboard.copy(text))\n      }}\n      {...props}\n    >\n      {clipboard.status === 'success'\n        ? <CheckIcon aria-hidden='true' />\n        : clipboard.status === 'failure'\n          ? <XIcon aria-hidden='true' />\n          : icon ?? <ClipboardIcon aria-hidden='true' />}\n      {children}\n    </Button>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+---
+title: Dark Mode
+description: lily ships light and dark themes out of the box via a class on the html element.
+---
+
+# Dark Mode
+
+lily ships both light and dark themes. Dark mode is driven by a `.dark` class on the `<html>` element: the base stylesheet defines the light tokens on `:root` and overrides them under `:root.dark`. Add or remove that class and every component re-themes automatically.
+
+## Toggling the class
+
+Any approach that toggles the class works. This is the minimal one, with the choice persisted to `localStorage`:
+
+```tsx
+function toggleTheme () {
+  const dark = document.documentElement.classList.toggle('dark')
+  localStorage.setItem('theme', dark ? 'dark' : 'light')
+}
+```
+
+To avoid a flash on load, apply the saved choice before React renders, with an inline script in `index.html`:
+
+```html
+<script>
+  const saved = localStorage.getItem('theme')
+  const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+  document.documentElement.classList.toggle('dark', dark)
+</script>
+```
+
+If you would rather not hand-roll it, a library such as `next-themes` also manages the `.dark` class for you.

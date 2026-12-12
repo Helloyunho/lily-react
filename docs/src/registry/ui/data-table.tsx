@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 // Thin re-export of TanStack Table v9 so the rest of the registry can import everything from one place.
 // Pair it with `table.tsx`:
 //
@@ -15,6 +16,8 @@ export {
   rowSortingFeature,
   createFilteredRowModel,
   createPaginatedRowModel,
-  createSortedRowModel
+  createSortedRowModel,
+  filterFn_includesString,
+  sortFn_alphanumeric
 } from '@tanstack/react-table'
 export type { ColumnDef, SortingState, PaginationState, RowSelectionState } from '@tanstack/react-table'

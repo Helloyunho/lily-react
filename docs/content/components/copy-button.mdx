@@ -1,0 +1,38 @@
+---
+title: Copy Button
+description: 'A button that copies text to the clipboard and confirms with a check.'
+---
+
+# Copy Button
+
+A button that copies text to the clipboard and confirms with a check.
+
+<ComponentPreview name='copy-button-demo' />
+
+## Installation
+
+<ComponentInstall name='copy-button' deps={['lucide-react']} requires={['button']} />
+
+## Usage
+
+```tsx
+import { CopyButton } from '@/components/ui/copy-button'
+
+<CopyButton text='Hello, lily!' />
+```
+
+## Usage
+
+`CopyButton` is a `Button` — `variant`, `size` and every button attribute pass through. It
+defaults to the `ghost` variant and the `icon` size.
+
+## With a label
+
+Pass children to show text next to the icon; the size switches to `default` so there is room.
+
+<ComponentPreview name='copy-button-text-demo' />
+
+## Feedback
+
+After a copy the icon swaps to a check (or a cross if the clipboard was unavailable) for `delay`
+milliseconds — 1500 by default. `onCopy` receives the same `'success' | 'failure'` status.

@@ -1,0 +1,33 @@
+---
+title: Dropdown Menu
+description: 'A menu of actions or options triggered by a button.'
+---
+
+# Dropdown Menu
+
+A menu of actions or options triggered by a button.
+
+<ComponentPreview name='dropdown-menu-demo' />
+
+## Installation
+
+<ComponentInstall name='dropdown-menu' deps={['@base-ui/react']} />
+
+## Usage
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+
+<DropdownMenu>
+  <DropdownMenuTrigger render={<Button variant='soft' />}>Open menu</DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuLabel>My Account</DropdownMenuLabel>
+    <DropdownMenuItem>Profile</DropdownMenuItem>
+    <DropdownMenuItem>Settings</DropdownMenuItem>
+    <DropdownMenuItem>Billing</DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant='destructive'>Log out</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```

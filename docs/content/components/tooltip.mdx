@@ -1,0 +1,32 @@
+---
+title: Tooltip
+description: 'A floating label that appears on hover or focus.'
+---
+
+# Tooltip
+
+A floating label that appears on hover or focus.
+
+<ComponentPreview name='tooltip-demo' />
+
+## Installation
+
+<ComponentInstall name='tooltip' deps={['@base-ui/react']} />
+
+## Usage
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+
+<TooltipProvider>
+  <Tooltip>
+    <TooltipTrigger render={<Button variant='soft' />}>Hover me</TooltipTrigger>
+    <TooltipContent>Add to library</TooltipContent>
+  </Tooltip>
+</TooltipProvider>
+```
+
+## Usage
+
+Wrap your app (or the relevant subtree) in `Tooltip.Provider`, then pair a `Tooltip.Trigger` with `Tooltip.Content`.

@@ -1,0 +1,14 @@
+{
+  "name": "label",
+  "type": "ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "label.tsx",
+      "content": "import type { ComponentProps } from 'react'\nimport { cn } from '@/registry/lib/utils'\n\nexport function Label ({ className, ...props }: ComponentProps<'label'>) {\n  return (\n    <label\n      data-slot='label'\n      className={cn('flex items-center gap-2 text-sm font-medium tracking-[-0.39px] text-(--text)/72 select-none group-data-disabled:pointer-events-none group-data-disabled:opacity-50', className)}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ]
+}

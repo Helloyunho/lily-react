@@ -1,0 +1,30 @@
+---
+title: Input OTP
+description: 'An accessible one-time-password input with copy-paste support.'
+---
+
+# Input OTP
+
+An accessible one-time-password input with copy-paste support.
+
+<ComponentPreview name='input-otp-demo' />
+
+## Installation
+
+<ComponentInstall name='input-otp' deps={['@base-ui/react']} />
+
+## Usage
+
+```tsx
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@/components/ui/input-otp'
+
+<InputOTP length={6}>
+  <InputOTPGroup>
+    <InputOTPSlot /><InputOTPSlot /><InputOTPSlot />
+  </InputOTPGroup>
+  <InputOTPSeparator />
+  <InputOTPGroup>
+    <InputOTPSlot /><InputOTPSlot /><InputOTPSlot />
+  </InputOTPGroup>
+</InputOTP>
+```

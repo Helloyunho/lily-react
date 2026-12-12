@@ -1,0 +1,29 @@
+---
+title: Phone Input
+description: 'An international phone number input with country selector and validation.'
+---
+
+# Phone Input
+
+An international phone number input with country selector and validation.
+
+<ComponentPreview name='phone-input-demo' />
+
+## Installation
+
+<ComponentInstall name='phone-input' deps={['libphonenumber-js', 'country-flag-icons', 'lucide-react']} requires={['button', 'popover', 'command', 'scroll-area']} />
+
+## Usage
+
+```tsx
+import { PhoneInput, type PhoneDetails } from '@/components/ui/phone-input'
+
+<div className='flex w-full max-w-xs flex-col gap-2'>
+  <PhoneInput defaultCountry='US' onDetailsChange={setDetails} placeholder='Enter a phone number' />
+  {details?.e164 && (
+    <p className='text-xs tracking-[-0.3px] text-(--text)/56'>
+      {details.valid ? 'Valid' : 'Invalid'} · {details.e164}
+    </p>
+  )}
+</div>
+```

@@ -1,0 +1,37 @@
+---
+title: Drawer
+description: 'A panel that slides in from the edge of the screen, with drag-to-dismiss.'
+---
+
+# Drawer
+
+A panel that slides in from the edge of the screen, with drag-to-dismiss.
+
+<ComponentPreview name='drawer-demo' />
+
+## Installation
+
+<ComponentInstall name='drawer' deps={['@base-ui/react']} />
+
+## Usage
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer'
+
+<Drawer>
+  <DrawerTrigger render={<Button variant='soft' />}>Open drawer</DrawerTrigger>
+  <DrawerContent>
+    <div className='mx-auto w-full max-w-sm'>
+      <DrawerHeader>
+        <DrawerTitle>Move goal</DrawerTitle>
+        <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+      </DrawerHeader>
+      <DrawerFooter>
+        <Button>Submit</Button>
+        <DrawerClose render={<Button variant='soft' />}>Cancel</DrawerClose>
+      </DrawerFooter>
+    </div>
+  </DrawerContent>
+</Drawer>
+```

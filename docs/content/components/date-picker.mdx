@@ -1,0 +1,24 @@
+---
+title: Date Picker
+description: 'A date input that opens a calendar in a popover.'
+---
+
+# Date Picker
+
+A date input that opens a calendar in a popover.
+
+<ComponentPreview name='date-picker-demo' />
+
+Composes [Popover](/docs/components/popover) + [Calendar](/docs/components/calendar).
+
+## Installation
+
+<ComponentInstall name='date-picker' deps={['lucide-react']} requires={['popover', 'calendar']} />
+
+## Usage
+
+```tsx
+import { DatePicker } from '@/components/ui/date-picker'
+
+<DatePicker value={value} onValueChange={setValue} />
+```

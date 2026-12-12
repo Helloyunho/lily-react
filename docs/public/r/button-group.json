@@ -1,0 +1,14 @@
+{
+  "name": "button-group",
+  "type": "ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "button-group.tsx",
+      "content": "import type { ComponentProps, ElementType } from 'react'\nimport { cn } from '@/registry/lib/utils'\n\nexport function ButtonGroup ({\n  className,\n  orientation = 'horizontal',\n  ...props\n}: ComponentProps<'div'> & {\n  orientation?: 'horizontal' | 'vertical'\n}) {\n  const orientationClasses = {\n    horizontal: '[&>*:not(:last-child)]:rounded-r-none [&>*:not(:first-child)]:rounded-l-none',\n    vertical:\n      'flex-col [&>*:not(:last-child)]:rounded-b-none [&>*:not(:first-child)]:rounded-t-none'\n  }\n\n  return (\n    <div\n      role='group'\n      data-slot='button-group'\n      className={cn(\n        'flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10',\n        orientationClasses[orientation],\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport function ButtonGroupText ({\n  className,\n  children,\n  Child,\n  ...props\n}: ComponentProps<'div'> & {\n  Child?: ElementType\n}) {\n  const propsToPass = {\n    ...props,\n    className: cn(\n      'flex items-center rounded-3xl bg-(--text)/5 px-4 text-sm tracking-[-0.39px] text-(--text)/72 [&_svg]:pointer-events-none [&_svg]:size-4',\n      className\n    ),\n    'data-slot': 'button-group-text'\n  }\n\n  if (Child) {\n    return <Child {...propsToPass} />\n  } else {\n    return (\n      <div {...propsToPass}>\n        {children}\n      </div>\n    )\n  }\n}\n\nexport function ButtonGroupSeparator ({ className, orientation = 'vertical', ...props }: ComponentProps<'div'> & {\n  orientation?: 'horizontal' | 'vertical'\n}) {\n  return (\n    <div\n      role='separator'\n      data-slot='button-group-separator'\n      className={cn('self-stretch bg-(--bg)', orientation === 'vertical' ? 'my-px w-px' : 'mx-px h-px', className)}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ]
+}

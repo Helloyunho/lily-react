@@ -1,0 +1,12 @@
+{
+  "name": "use-mobile",
+  "type": "lib",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "name": "use-mobile.ts",
+      "content": "import { useEffect, useState } from 'react'\n\nconst DEFAULT_MOBILE_BREAKPOINT = 768\n\nexport function useIsMobile (breakpoint: number = DEFAULT_MOBILE_BREAKPOINT) {\n  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < breakpoint)\n\n  useEffect(() => {\n    const query = window.matchMedia(`(max-width: ${breakpoint - 1}px)`)\n    const update = () => setIsMobile(query.matches)\n    update()\n    query.addEventListener('change', update)\n    return () => query.removeEventListener('change', update)\n  }, [breakpoint])\n\n  return isMobile\n}\n"
+    }
+  ]
+}

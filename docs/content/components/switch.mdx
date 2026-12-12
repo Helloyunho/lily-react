@@ -1,0 +1,26 @@
+---
+title: Switch
+description: 'A toggle control for switching between on and off states.'
+---
+
+# Switch
+
+A toggle control for switching between on and off states.
+
+<ComponentPreview name='switch-demo' />
+
+## Installation
+
+<ComponentInstall name='switch' deps={['@base-ui/react']} />
+
+## Usage
+
+```tsx
+import { Label } from '@/components/ui/label'
+import { Switch } from '@/components/ui/switch'
+
+<div className='flex items-center gap-3'>
+  <Switch id='airplane' />
+  <Label htmlFor='airplane'>Airplane mode</Label>
+</div>
+```

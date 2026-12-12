@@ -1,0 +1,26 @@
+---
+title: Scroll Area
+description: 'A scrollable region with a styled, custom scrollbar.'
+---
+
+# Scroll Area
+
+A scrollable region with a styled, custom scrollbar.
+
+<ComponentPreview name='scroll-area-demo' />
+
+## Installation
+
+<ComponentInstall name='scroll-area' deps={['@base-ui/react']} />
+
+## Usage
+
+```tsx
+import { ScrollArea } from '@/components/ui/scroll-area'
+
+<ScrollArea className='h-56 w-full max-w-xs rounded-3xl bg-(--bg-elevated)'>
+  <div className='flex flex-col gap-2.5 px-4 py-4 text-sm tracking-[-0.39px] text-(--text)/72'>
+    {tags.map((tag) => <div key={tag}>{tag}</div>)}
+  </div>
+</ScrollArea>
+```

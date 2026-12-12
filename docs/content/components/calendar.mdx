@@ -1,0 +1,24 @@
+---
+title: Calendar
+description: 'A date-field calendar for selecting dates.'
+---
+
+# Calendar
+
+A date-field calendar for selecting dates.
+
+<ComponentPreview name='calendar-demo' />
+
+Built on [Base UI](https://Base UI.com) + [`@internationalized/date`](https://react-spectrum.adobe.com/internationalized/date/) for locale-aware, timezone-safe dates.
+
+## Installation
+
+<ComponentInstall name='calendar' deps={['lucide-react', '@daypicker/react']} />
+
+## Usage
+
+```tsx
+import { Calendar } from '@/components/ui/calendar'
+
+<Calendar mode='single' selected={date} onSelect={setDate} />
+```

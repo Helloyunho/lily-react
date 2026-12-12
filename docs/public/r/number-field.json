@@ -1,0 +1,16 @@
+{
+  "name": "number-field",
+  "type": "ui",
+  "dependencies": [
+    "lucide-react@^1.47.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "number-field.tsx",
+      "content": "import { type ComponentProps, useState } from 'react'\nimport { MinusIcon, PlusIcon } from 'lucide-react'\nimport { cn } from '@/registry/lib/utils'\n\nexport function NumberField ({ className, value = 0, min, max, step = 1, disabled = false, onChange, ...props }: Omit<ComponentProps<'input'>, 'type' | 'value' | 'min' | 'max' | 'step' | 'onChange'> & {\n  value?: number | null\n  onChange?: (value: number | null) => void\n  min?: number\n  max?: number\n  step?: number\n  disabled?: boolean\n}) {\n  const [internalValue, setInternalValue] = useState<number | null>(value)\n\n  const clamp = (n: number) => {\n    if (min !== undefined) n = Math.max(min, n)\n    if (max !== undefined) n = Math.min(max, n)\n    return n\n  }\n\n  const atMin = min !== undefined && internalValue !== null && internalValue <= min\n  const atMax = max !== undefined && internalValue !== null && internalValue >= max\n\n  const stepBy = (direction: 1 | -1) => {\n    const newValue = clamp((internalValue ?? 0) + direction * step)\n    setInternalValue(newValue)\n    if (onChange) {\n      onChange(newValue)\n    }\n  }\n\n  return (\n    <div data-slot='number-field' className={cn('inline-flex w-fit items-center rounded-3xl bg-(--text)/5 transition-colors duration-150 focus-within:bg-(--text)/8 hover:bg-(--text)/8', disabled && 'pointer-events-none opacity-50', className)}>\n      <button\n        type='button'\n        aria-label='Decrement'\n        disabled={disabled || atMin}\n        onClick={() => stepBy(-1)}\n        className='inline-flex size-10 shrink-0 items-center justify-center rounded-l-3xl text-(--text)/56 transition-colors duration-150 hover:bg-(--text)/8 hover:text-(--text) disabled:pointer-events-none disabled:opacity-40'\n      >\n        <MinusIcon className='size-4' aria-hidden='true' />\n      </button>\n      <input\n        type='number'\n        value={internalValue ?? ''}\n        min={min}\n        max={max}\n        step={step}\n        disabled={disabled}\n        onChange={(e) => {\n          const newValue = e.target.value === '' ? null : Number(e.target.value)\n          setInternalValue(newValue)\n        }}\n        onBlur={() => {\n          if (internalValue !== null) {\n            const newValue = clamp(internalValue)\n            setInternalValue(newValue)\n            if (onChange) {\n              onChange(newValue)\n            }\n          }\n        }}\n        className='w-14 [appearance:textfield] bg-transparent text-center text-sm tracking-[-0.39px] outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none'\n        {...props}\n      />\n      <button\n        type='button'\n        aria-label='Increment'\n        disabled={disabled || atMax}\n        onClick={() => stepBy(1)}\n        className='inline-flex size-10 shrink-0 items-center justify-center rounded-r-3xl text-(--text)/56 transition-colors duration-150 hover:bg-(--text)/8 hover:text-(--text) disabled:pointer-events-none disabled:opacity-40'\n      >\n        <PlusIcon className='size-4' aria-hidden='true' />\n      </button>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+---
+title: Aspect Ratio
+description: 'Constrains content to a fixed width-to-height ratio.'
+---
+
+# Aspect Ratio
+
+Constrains content to a fixed width-to-height ratio.
+
+<ComponentPreview name='aspect-ratio-demo' />
+
+## Installation
+
+<ComponentInstall name='aspect-ratio' deps={[]} />
+
+## Usage
+
+```tsx
+import { AspectRatio } from '@/components/ui/aspect-ratio'
+
+<div className='w-full max-w-sm'>
+  <AspectRatio ratio={16 / 9}>
+    <div className='flex size-full items-center justify-center rounded-3xl bg-(--text)/8 text-sm tracking-[-0.39px] text-(--text)/56'>
+      16 / 9
+    </div>
+  </AspectRatio>
+</div>
+```

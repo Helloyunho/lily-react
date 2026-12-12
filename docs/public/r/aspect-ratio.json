@@ -1,0 +1,14 @@
+{
+  "name": "aspect-ratio",
+  "type": "ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "aspect-ratio.tsx",
+      "content": "import type { ComponentProps, CSSProperties } from 'react'\nimport { cn } from '@/registry/lib/utils'\n\nexport function AspectRatio ({ ratio, className, ...props }: ComponentProps<'div'> & { ratio: number }) {\n  return (\n    <div\n      data-slot='aspect-ratio' style={\n      {\n        '--ratio': ratio\n      } as CSSProperties\n    } className={cn('relative aspect-(--ratio)', className)} {...props}\n    />\n  )\n}\n"
+    }
+  ]
+}

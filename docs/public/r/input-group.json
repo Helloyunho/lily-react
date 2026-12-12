@@ -1,0 +1,14 @@
+{
+  "name": "input-group",
+  "type": "ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "input-group.tsx",
+      "content": "import type { ComponentProps } from 'react'\nimport { cn } from '@/registry/lib/utils'\n\nexport function InputGroup ({ className, ...props }: ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot='input-group'\n      className={cn('flex h-10 w-full items-center overflow-hidden rounded-3xl bg-(--text)/5 transition-colors duration-150 focus-within:bg-(--text)/8', className)}\n      {...props}\n    />\n  )\n}\n\nexport function InputGroupInput ({ className, ...props }: ComponentProps<'input'>) {\n  return (\n    <input\n      data-slot='input-group-input'\n      className={cn('h-full w-full min-w-0 flex-1 bg-transparent px-4 text-sm tracking-[-0.39px] text-(--text) outline-none [appearance:textfield] placeholder:text-(--text)/40 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none disabled:pointer-events-none disabled:opacity-50', className)}\n      {...props}\n    />\n  )\n}\n\nexport function InputGroupAddon ({ className, align = 'inline-start', ...props }: ComponentProps<'div'> & {\n  align?: 'inline-start' | 'inline-end'\n}) {\n  return (\n    <div\n      data-slot='input-group-addon'\n      data-align={align}\n      className={cn('flex shrink-0 items-center text-sm tracking-[-0.39px] text-(--text)/56 [&_svg]:size-4', align === 'inline-start' ? 'ps-4' : 'pe-2', className)}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ]
+}

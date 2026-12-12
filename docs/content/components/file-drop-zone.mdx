@@ -1,0 +1,56 @@
+---
+title: File Drop Zone
+description: 'A drag-and-drop area for uploading files, with size and type validation.'
+---
+
+# File Drop Zone
+
+A drag-and-drop area for uploading files, with size and type validation.
+
+<ComponentPreview name='file-drop-zone-demo' />
+
+## Custom trigger
+
+Choose a file using a dedicated trigger.
+
+<ComponentPreview name='file-drop-zone-trigger-demo' />
+
+## Installation
+
+<ComponentInstall name='file-drop-zone' deps={['lucide-react']} />
+
+## Usage
+
+```tsx
+import { FileDropZone } from '@/components/ui/file-drop-zone'
+
+<div className='flex w-full max-w-md flex-col gap-3'>
+  <FileDropZone
+    accept='image/*'
+    maxFiles={5}
+    fileCount={files.length}
+    maxFileSize={5 * 1024 * 1024}
+    onUpload={(uploaded) => setFiles((prev) => [...prev, ...uploaded.map((f) => f.name)])}
+  />
+  {files.length > 0 && (
+    <ul className='flex flex-col gap-1 text-sm tracking-[-0.39px] text-(--text)/72'>
+      {files.map((name) => <li key={name}>{name}</li>)}
+    </ul>
+  )}
+</div>
+```
+
+## Usage
+
+Use compound mode when only a specific control should open the file picker. This keeps adjacent
+buttons, such as delete or retry actions, independent from file selection.
+
+## Props
+
+- `accept` — comma-separated list, e.g. `"image/*,.pdf"`.
+- `maxFiles` / `fileCount` — limit the total number of files (pass the current count).
+- `maxFileSize` — maximum bytes per file.
+- `onUpload(files)` — receives the accepted files.
+- `onFileRejected({ file, reason })` — called per rejected file.
+- `clickToSelect` — when `true` (default), the whole root opens the picker; set it to `false` and
+  use one or more `FileDropZone.Trigger` components for compound layouts.

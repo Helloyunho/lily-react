@@ -1,0 +1,37 @@
+---
+title: PM Command
+description: 'A package-manager-aware command block with npm, pnpm, yarn, and bun tabs and copy-to-clipboard.'
+---
+
+# PM Command
+
+A package-manager-aware command block with npm, pnpm, yarn, and bun tabs and copy-to-clipboard.
+
+<ComponentPreview name='pm-command-demo' />
+
+## Installation
+
+<ComponentInstall name='pm-command' deps={['package-manager-detector', 'lucide-react']} requires={['choice-group', 'tooltip']} />
+
+## Usage
+
+```tsx
+import { PMCommand } from '@/components/ui/pm-command'
+
+<div className='flex w-full max-w-md flex-col gap-4'>
+  <PMCommand command='execute' args={['shadcn@latest', 'add', 'button']} />
+  <PMCommand variant='secondary' command='add' args={['@base-ui/react']} />
+</div>
+```
+
+## Usage
+
+The `command` and `args` are passed to [`package-manager-detector`](https://github.com/antfu-collective/package-manager-detector), so the right runner is shown for each tab — `pnpm dlx`, `npm install`, `yarn add`, and so on.
+
+## Install command
+
+Use `command="install"` to render a dependency-install command.
+
+## Bound agent
+
+The selected package manager is bindable, so you can keep several blocks in sync.

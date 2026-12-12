@@ -1,0 +1,49 @@
+---
+title: Image Cropper
+description: 'Pick an image, crop it in a dialog, and get the result back as a URL or File.'
+---
+
+# Image Cropper
+
+Pick an image, crop it in a dialog, and get the result back as a URL or File.
+
+<ComponentPreview name='image-cropper-demo' />
+
+## Installation
+
+<ComponentInstall name='image-cropper' deps={['react-easy-crop', 'lucide-react']} requires={['avatar', 'button', 'dialog', 'slider']} />
+
+## Usage
+
+```tsx
+import { toast } from '@/components/ui/sonner'
+import { ImageCropper, ImageCropperCancel, ImageCropperControls, ImageCropperCrop, ImageCropperCropper, ImageCropperDialog, ImageCropperPreview, ImageCropperUploadTrigger, ImageCropperZoom } from '@/components/ui/image-cropper'
+
+<ImageCropper
+  src={src}
+  onSrcChange={setSrc}
+  onCropped={() => toast.success('Cropped!')}
+  onUnsupportedFile={(file) => toast.error(`Unsupported file type: ${file.type}`)}
+>
+  <ImageCropperUploadTrigger><ImageCropperPreview /></ImageCropperUploadTrigger>
+  <ImageCropperDialog>
+    <ImageCropperCropper />
+    <ImageCropperZoom />
+    <ImageCropperControls>
+      <ImageCropperCancel />
+      <ImageCropperCrop />
+    </ImageCropperControls>
+  </ImageCropperDialog>
+</ImageCropper>
+```
+
+## Shape and preview
+
+<ComponentPreview name='image-cropper-square-demo' />
+
+## Object URLs
+
+Cropping produces an object URL and assigns it to `src`. The cropper revokes the file it was
+working from, and revokes an earlier cropped url when a new crop replaces it — but the **latest**
+one is left alive, because `src` still points at it. Revoke it yourself once you are done, e.g.
+after uploading.

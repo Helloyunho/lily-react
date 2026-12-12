@@ -1,0 +1,310 @@
+[
+  {
+    "name": "shiki",
+    "type": "lib"
+  },
+  {
+    "name": "use-clipboard",
+    "type": "lib"
+  },
+  {
+    "name": "use-mobile",
+    "type": "lib"
+  },
+  {
+    "name": "utils",
+    "type": "lib"
+  },
+  {
+    "name": "accordion",
+    "type": "ui"
+  },
+  {
+    "name": "action-footer",
+    "type": "ui"
+  },
+  {
+    "name": "alert-dialog",
+    "type": "ui"
+  },
+  {
+    "name": "alert",
+    "type": "ui"
+  },
+  {
+    "name": "aspect-ratio",
+    "type": "ui"
+  },
+  {
+    "name": "avatar",
+    "type": "ui"
+  },
+  {
+    "name": "badge",
+    "type": "ui"
+  },
+  {
+    "name": "breadcrumb",
+    "type": "ui"
+  },
+  {
+    "name": "button-group",
+    "type": "ui"
+  },
+  {
+    "name": "button",
+    "type": "ui"
+  },
+  {
+    "name": "calendar",
+    "type": "ui"
+  },
+  {
+    "name": "card",
+    "type": "ui"
+  },
+  {
+    "name": "carousel",
+    "type": "ui"
+  },
+  {
+    "name": "chart",
+    "type": "ui"
+  },
+  {
+    "name": "checkbox",
+    "type": "ui"
+  },
+  {
+    "name": "choice-group",
+    "type": "ui"
+  },
+  {
+    "name": "code-block",
+    "type": "ui"
+  },
+  {
+    "name": "collapsible",
+    "type": "ui"
+  },
+  {
+    "name": "command",
+    "type": "ui"
+  },
+  {
+    "name": "context-menu",
+    "type": "ui"
+  },
+  {
+    "name": "copy-button",
+    "type": "ui"
+  },
+  {
+    "name": "data-table",
+    "type": "ui"
+  },
+  {
+    "name": "date-picker",
+    "type": "ui"
+  },
+  {
+    "name": "dialog",
+    "type": "ui"
+  },
+  {
+    "name": "drawer",
+    "type": "ui"
+  },
+  {
+    "name": "dropdown-menu",
+    "type": "ui"
+  },
+  {
+    "name": "empty",
+    "type": "ui"
+  },
+  {
+    "name": "field",
+    "type": "ui"
+  },
+  {
+    "name": "file-drop-zone",
+    "type": "ui"
+  },
+  {
+    "name": "form",
+    "type": "ui"
+  },
+  {
+    "name": "grid-list",
+    "type": "ui"
+  },
+  {
+    "name": "hover-card",
+    "type": "ui"
+  },
+  {
+    "name": "image-cropper",
+    "type": "ui"
+  },
+  {
+    "name": "input-group",
+    "type": "ui"
+  },
+  {
+    "name": "input-otp",
+    "type": "ui"
+  },
+  {
+    "name": "input",
+    "type": "ui"
+  },
+  {
+    "name": "kbd",
+    "type": "ui"
+  },
+  {
+    "name": "label",
+    "type": "ui"
+  },
+  {
+    "name": "link",
+    "type": "ui"
+  },
+  {
+    "name": "list-row",
+    "type": "ui"
+  },
+  {
+    "name": "menubar",
+    "type": "ui"
+  },
+  {
+    "name": "navigation-menu",
+    "type": "ui"
+  },
+  {
+    "name": "number-field",
+    "type": "ui"
+  },
+  {
+    "name": "pagination",
+    "type": "ui"
+  },
+  {
+    "name": "password",
+    "type": "ui"
+  },
+  {
+    "name": "phone-input",
+    "type": "ui"
+  },
+  {
+    "name": "pm-command",
+    "type": "ui"
+  },
+  {
+    "name": "popover",
+    "type": "ui"
+  },
+  {
+    "name": "progress",
+    "type": "ui"
+  },
+  {
+    "name": "radio-group",
+    "type": "ui"
+  },
+  {
+    "name": "range-calendar",
+    "type": "ui"
+  },
+  {
+    "name": "resizable",
+    "type": "ui"
+  },
+  {
+    "name": "scroll-area",
+    "type": "ui"
+  },
+  {
+    "name": "search-field",
+    "type": "ui"
+  },
+  {
+    "name": "select",
+    "type": "ui"
+  },
+  {
+    "name": "separator",
+    "type": "ui"
+  },
+  {
+    "name": "sheet",
+    "type": "ui"
+  },
+  {
+    "name": "sidebar",
+    "type": "ui"
+  },
+  {
+    "name": "skeleton",
+    "type": "ui"
+  },
+  {
+    "name": "slider",
+    "type": "ui"
+  },
+  {
+    "name": "sonner",
+    "type": "ui"
+  },
+  {
+    "name": "spinner",
+    "type": "ui"
+  },
+  {
+    "name": "stepper",
+    "type": "ui"
+  },
+  {
+    "name": "switch",
+    "type": "ui"
+  },
+  {
+    "name": "table",
+    "type": "ui"
+  },
+  {
+    "name": "tabs",
+    "type": "ui"
+  },
+  {
+    "name": "tags-input",
+    "type": "ui"
+  },
+  {
+    "name": "textarea",
+    "type": "ui"
+  },
+  {
+    "name": "toc",
+    "type": "ui"
+  },
+  {
+    "name": "toggle-group",
+    "type": "ui"
+  },
+  {
+    "name": "toggle",
+    "type": "ui"
+  },
+  {
+    "name": "tooltip",
+    "type": "ui"
+  },
+  {
+    "name": "top",
+    "type": "ui"
+  }
+]

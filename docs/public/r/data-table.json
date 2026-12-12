@@ -1,0 +1,14 @@
+{
+  "name": "data-table",
+  "type": "ui",
+  "dependencies": [
+    "@tanstack/react-table@^9.3.1"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "name": "data-table.tsx",
+      "content": "/* eslint-disable camelcase */\n// Thin re-export of TanStack Table v9 so the rest of the registry can import everything from one place.\n// Pair it with `table.tsx`:\n//\n//   const table = useTable({ features, columns, data })\n//   <TableRow>{row.getAllCells().map((cell) => <TableCell key={cell.id}><FlexRender cell={cell} /></TableCell>)}</TableRow>\nexport {\n  FlexRender,\n  createColumnHelper,\n  tableFeatures,\n  useTable,\n  columnFilteringFeature,\n  columnVisibilityFeature,\n  rowPaginationFeature,\n  rowSelectionFeature,\n  rowSortingFeature,\n  createFilteredRowModel,\n  createPaginatedRowModel,\n  createSortedRowModel,\n  filterFn_includesString,\n  sortFn_alphanumeric\n} from '@tanstack/react-table'\nexport type { ColumnDef, SortingState, PaginationState, RowSelectionState } from '@tanstack/react-table'\n"
+    }
+  ]
+}

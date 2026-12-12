@@ -1,0 +1,88 @@
+---
+title: Installation
+description: Set up lily in your React project and add your first component.
+---
+
+# Installation
+
+lily is a copy-and-own component library: the CLI writes the design tokens and the component source straight into your project, so you own and can edit every file.
+
+## Prerequisites
+
+- **React 19**
+- **Tailwind CSS v4**, since the design tokens rely on the v4 engine and CSS-first config.
+- A `@/*` path alias in your `tsconfig.json` (the Vite and Next.js templates have one), so components can import each other.
+
+<Callout title='Missing one of these?'>
+`init` stops with a clear message when Tailwind CSS v4 is missing. Set that up first, then come back.
+</Callout>
+
+## Set up
+
+<Steps>
+
+**1. Initialize lily.** Run this once per project. It creates `lily.json`, writes the design tokens into your global stylesheet, installs the shared packages and adds the `cn` helper.
+
+<PMCommand command='execute' args={['lily-react@latest', 'init']} />
+
+**2. Add components.** Each component is copied into your `components/ui` folder together with whatever it imports.
+
+<PMCommand command='execute' args={['lily-react@latest', 'add', 'button']} />
+
+Add several at once, or run `add` with no names to pick from a searchable list:
+
+<PMCommand command='execute' args={['lily-react@latest', 'add', 'card', 'badge', 'avatar']} />
+
+**3. Use it.**
+
+</Steps>
+
+```tsx
+import { Button } from '@/components/ui/button'
+
+export function Example () {
+  return <Button>Click me</Button>
+}
+```
+
+## The CLI
+
+| Command | What it does |
+| --- | --- |
+| `init` | Creates `lily.json`, adds the design tokens to your stylesheet, installs `clsx`, `tailwind-merge` and `tw-animate-css`, and writes `lib/utils.ts`. |
+| `add [components...]` | Copies components and everything they import, then installs their npm packages. |
+| `add --all` | Adds every component. |
+| `list` | Prints the available components. |
+
+Useful flags: `--yes` skips every prompt, `--overwrite` replaces files that differ from the registry, `--no-deps` leaves package installation to you, `--cwd <path>` runs against another directory and `--registry <url>` reads from another registry (a URL or a local folder).
+
+Without `--overwrite`, a file you have edited is never replaced silently — the CLI asks first, and an unchanged file is simply reported as up to date.
+
+## lily.json
+
+`lily.json` records where things go so the CLI knows where to place new files on every `add`. You normally do not need to edit it by hand.
+
+```json
+{
+  "css": "src/index.css",
+  "aliases": { "ui": "@/components/ui", "lib": "@/lib" },
+  "paths": { "ui": "src/components/ui", "lib": "src/lib" }
+}
+```
+
+`aliases` is how copied files import each other; `paths` is where they are written. Keep the two pointing at the same folders. An optional `registry` field overrides where components are fetched from.
+
+## Manual installation
+
+Prefer not to run a CLI? Every component page has a **Manual** tab: install its packages, copy the file, and point its `@/registry/…` imports at your own paths. You will also need the design tokens and the helper:
+
+1. Copy the contents of `src/index.css` from the registry into your global stylesheet. It defines the `--bg`, `--bg-elevated` and `--text` tokens (light on `:root`, dark on `:root.dark`), the `dark` variant and the spring easing.
+2. Install the shared packages.
+
+<PMCommand command='add' args={['clsx', 'tailwind-merge', 'tw-animate-css']} />
+
+3. Copy `src/registry/lib/utils.ts`, which holds the `cn` helper.
+
+## Design tokens
+
+The lily aesthetic comes from a small set of CSS variables (`--text`, `--bg`, `--bg-elevated`) written into your global stylesheet, so you can edit them freely. Components reference them with Tailwind's arbitrary-value syntax, like `text-(--text)/72` and `bg-(--bg-elevated)`, so theming stays consistent across every component.

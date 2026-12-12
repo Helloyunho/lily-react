@@ -1,0 +1,40 @@
+---
+title: Top
+description: 'Composable top with the selected Lily design style.'
+---
+
+# Top
+
+Composable top with the selected Lily design style.
+
+<ComponentPreview name='top-demo' />
+
+## Usage
+
+For a complete composed screen, see the [Workshop block](/blocks/workshop).
+
+## Usage
+
+```tsx
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { ListRow } from '@/components/ui/list-row'
+import { Top } from '@/components/ui/top'
+
+<div className='w-full max-w-md'>
+  <section className='overflow-hidden rounded-[20px] bg-(--bg-elevated)'>
+    <Top
+      eyebrow='Weekend workshop'
+      title='Make your own pottery'
+      description='Shape, glaze, and make something of your own.'
+      accessory={<Badge>Beginner</Badge>}
+    />
+    <ListRow title='Saturday at 2 PM' description='Clay Studio · 2 hours' />
+    <div className='p-4'>
+      <Button variant='soft' className='w-full' onClick={() => setSaved(!saved)}>
+        {saved ? 'Added to favorites' : 'Add to favorites'}
+      </Button>
+    </div>
+  </section>
+</div>
+```

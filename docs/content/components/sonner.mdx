@@ -1,0 +1,34 @@
+---
+title: Sonner
+description: 'An opinionated toast notification, powered by svelte-sonner.'
+---
+
+# Sonner
+
+An opinionated toast notification, powered by svelte-sonner.
+
+<ComponentPreview name='sonner-demo' />
+
+## Installation
+
+<ComponentInstall name='sonner' deps={['sonner']} />
+
+## Usage
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Toaster, toast } from '@/components/ui/sonner'
+
+<>
+  <Toaster />
+  <Button variant='soft' onClick={() => toast('Event created', { description: 'Sunday, December 03 at 9:00 AM' })}>
+    Show toast
+  </Button>
+</>
+```
+
+## Usage
+
+Add the `Toaster` to your root layout once:
+
+Then trigger toasts from anywhere:

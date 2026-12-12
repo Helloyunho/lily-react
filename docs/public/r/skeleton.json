@@ -1,0 +1,14 @@
+{
+  "name": "skeleton",
+  "type": "ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "skeleton.tsx",
+      "content": "import { cn } from '@/registry/lib/utils'\n\nexport function Skeleton ({ className, ...props }: React.ComponentProps<'div'>) {\n  return (\n    <div\n      data-slot='skeleton'\n      className={cn('lily-skeleton-1 animate-pulse rounded-2xl bg-(--text)/8', className)}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ]
+}

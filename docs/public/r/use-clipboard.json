@@ -1,0 +1,12 @@
+{
+  "name": "use-clipboard",
+  "type": "lib",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "name": "use-clipboard.ts",
+      "content": "import { useState } from 'react'\n\ntype ClipboardStatus = 'success' | 'failure'\n\nexport const copyText = async (text: string): Promise<ClipboardStatus> => {\n  try {\n    if (navigator.clipboard && window.isSecureContext) {\n      await navigator.clipboard.writeText(text)\n      return 'success'\n    }\n\n    // insecure contexts have no clipboard API — fall back to a hidden textarea\n    const textarea = document.createElement('textarea')\n    textarea.value = text\n    textarea.style.position = 'fixed'\n    textarea.style.opacity = '0'\n    document.body.appendChild(textarea)\n    textarea.select()\n    const ok = document.execCommand('copy')\n    document.body.removeChild(textarea)\n\n    return ok ? 'success' : 'failure'\n  } catch {\n    return 'failure'\n  }\n}\n\nexport const useClipboard = (delay: number = 2000): { delay: number; copy: (text: string) => Promise<ClipboardStatus | undefined>; copied: boolean; status: ClipboardStatus | undefined } => {\n  const [timeoutNum, setTimeoutNum] = useState<ReturnType<typeof setTimeout> | null>(null)\n  const [status, setStatus] = useState<ClipboardStatus | undefined>(undefined)\n\n  const copy = async (text: string) => {\n    if (timeoutNum) {\n      clearTimeout(timeoutNum)\n      setStatus(undefined)\n    }\n    setStatus(await copyText(text))\n    setTimeoutNum(setTimeout(() => setStatus(undefined), delay))\n\n    return status\n  }\n\n  return {\n    delay,\n    copy,\n    copied: status === 'success',\n    status\n  }\n}\n"
+    }
+  ]
+}

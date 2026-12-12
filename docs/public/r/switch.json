@@ -1,0 +1,16 @@
+{
+  "name": "switch",
+  "type": "ui",
+  "dependencies": [
+    "@base-ui/react@^1.8.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "switch.tsx",
+      "content": "import { Switch as SwitchPrimitive } from '@base-ui/react/switch'\nimport { cn } from '@/registry/lib/utils'\n\nexport function Switch ({ className, ...props }: Omit<SwitchPrimitive.Root.Props, 'children'>) {\n  return (\n    <SwitchPrimitive.Root\n      data-slot='switch'\n      className={cn(\n        'peer lily-switch-2 inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors duration-150 outline-none data-checked:bg-(--text) data-unchecked:bg-(--text)/16 data-disabled:cursor-not-allowed data-disabled:opacity-50',\n        className\n      )}\n      {...props}\n    >\n      <SwitchPrimitive.Thumb\n        data-slot='switch-thumb'\n        className='lily-switch-1 pointer-events-none block size-5 rounded-full bg-(--bg) shadow-sm ring-0 transition-transform duration-150 data-checked:translate-x-5 data-unchecked:translate-x-0'\n      />\n    </SwitchPrimitive.Root>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+---
+title: Popover
+description: 'Rich floating content anchored to a trigger.'
+---
+
+# Popover
+
+Rich floating content anchored to a trigger.
+
+<ComponentPreview name='popover-demo' />
+
+## Installation
+
+<ComponentInstall name='popover' deps={['@base-ui/react']} />
+
+## Usage
+
+```tsx
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+
+<Popover>
+  <PopoverTrigger render={<Button variant='soft' />}>Open popover</PopoverTrigger>
+  <PopoverContent>
+    <div className='flex flex-col gap-3'>
+      <div className='flex flex-col gap-1'>
+        <p className='text-sm font-medium tracking-[-0.39px]'>Dimensions</p>
+        <p className='text-xs tracking-[-0.3px] text-(--text)/56'>Set the layout dimensions.</p>
+      </div>
+      <div className='flex flex-col gap-2'>
+        <Label htmlFor='width'>Width</Label>
+        <Input id='width' defaultValue='100%' />
+      </div>
+    </div>
+  </PopoverContent>
+</Popover>
+```

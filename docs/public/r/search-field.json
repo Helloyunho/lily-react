@@ -1,0 +1,16 @@
+{
+  "name": "search-field",
+  "type": "ui",
+  "dependencies": [
+    "lucide-react@^1.47.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "search-field.tsx",
+      "content": "import { useRef, useState } from 'react'\nimport { SearchIcon, CircleXIcon } from 'lucide-react'\nimport { cn } from '@/registry/lib/utils'\n\nexport function SearchField ({ className, value: valueProp, defaultValue = '', onChange, disabled, readOnly, clearLabel = 'Clear search', onClear, ref, ...props }: Omit<React.ComponentProps<'input'>, 'type' | 'value' | 'defaultValue'> & {\n  value?: string\n  defaultValue?: string\n  clearLabel?: string\n  onClear?: () => void\n}) {\n  const [internalValue, setInternalValue] = useState(defaultValue)\n  const value = valueProp ?? internalValue\n  const inputRef = useRef<HTMLInputElement | null>(null)\n\n  function clear () {\n    if (disabled || readOnly) return\n    inputRef.current?.focus()\n    setInternalValue('')\n    // let consumers reading `onChange` see the cleared value like a typed edit\n    if (inputRef.current) {\n      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set\n      setter?.call(inputRef.current, '')\n      inputRef.current.dispatchEvent(new Event('input', { bubbles: true }))\n    }\n    onClear?.()\n  }\n\n  return (\n    <div\n      data-slot='search-field'\n      className={cn(\n        'lily-search-field-root flex h-10 w-full items-center gap-2 rounded-3xl bg-(--text)/5 px-4 text-(--text)/56 focus-within:bg-(--text)/8',\n        disabled && 'opacity-40',\n        className\n      )}\n    >\n      <SearchIcon className='lily-search-field-icon size-4 shrink-0' aria-hidden='true' />\n      <input\n        ref={(node) => {\n          inputRef.current = node\n          if (typeof ref === 'function') ref(node)\n          else if (ref) ref.current = node\n        }}\n        type='search'\n        value={value}\n        onChange={(e) => {\n          setInternalValue(e.target.value)\n          onChange?.(e)\n        }}\n        disabled={disabled}\n        readOnly={readOnly}\n        className='lily-search-field-input w-full min-w-0 border-0 bg-transparent text-sm text-(--text) outline-none placeholder:text-(--text)/40 [&::-webkit-search-cancel-button]:appearance-none'\n        {...props}\n      />\n      {value && !disabled && !readOnly && (\n        <button\n          type='button'\n          aria-label={clearLabel}\n          onClick={clear}\n          className='lily-search-field-clear flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-(--text)/40 outline-none focus-visible:ring-2 focus-visible:ring-(--text)/40'\n        >\n          <CircleXIcon className='size-full' aria-hidden='true' />\n        </button>\n      )}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

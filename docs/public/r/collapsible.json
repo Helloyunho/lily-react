@@ -1,0 +1,16 @@
+{
+  "name": "collapsible",
+  "type": "ui",
+  "dependencies": [
+    "@base-ui/react@^1.8.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "collapsible.tsx",
+      "content": "import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible'\nimport { cn } from '@/registry/lib/utils'\n\nexport function Collapsible ({ ...props }: CollapsiblePrimitive.Root.Props) {\n  return (\n    <CollapsiblePrimitive.Root data-slot='collapsible' {...props} />\n  )\n}\n\nexport function CollapsibleTrigger ({ ...props }: CollapsiblePrimitive.Trigger.Props) {\n  return (\n    <CollapsiblePrimitive.Trigger\n      data-slot='collapsible-trigger'\n      {...props}\n    />\n  )\n}\n\nexport function CollapsibleContent ({ className, ...props }: CollapsiblePrimitive.Panel.Props) {\n  return (\n    <CollapsiblePrimitive.Panel\n      data-slot='collapsible-content'\n      className={cn('overflow-hidden data-open:animate-collapsible-down data-closed:animate-collapsible-up', className)}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "tooltip",
+  "type": "ui",
+  "dependencies": [
+    "@base-ui/react@^1.8.0"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "name": "tooltip.tsx",
+      "content": "import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip'\nimport { cn } from '@/registry/lib/utils'\n\nexport function Tooltip ({ ...props }: TooltipPrimitive.Root.Props) {\n  return (\n    <TooltipPrimitive.Root {...props} />\n  )\n}\n\nexport function TooltipPortal ({ ...props }: TooltipPrimitive.Portal.Props) {\n  return (\n    <TooltipPrimitive.Portal {...props} />\n  )\n}\n\nexport function TooltipContent ({ className, sideOffset = 6, side = 'top', children, arrowClasses, portalProps, ...props }: TooltipPrimitive.Popup.Props & {\n  sideOffset?: TooltipPrimitive.Positioner.Props['sideOffset']\n  side?: TooltipPrimitive.Positioner.Props['side']\n  arrowClasses?: string\n  portalProps?: TooltipPrimitive.Portal.Props\n}) {\n  return (\n    <TooltipPortal {...portalProps}>\n      <TooltipPrimitive.Positioner side={side} sideOffset={sideOffset}>\n        <TooltipPrimitive.Popup\n          className={cn('lily-tooltip-content-1 z-50 w-fit max-w-xs origin-(--transform-origin) rounded-xl bg-(--text) px-3 py-1.5 text-xs font-medium tracking-[-0.3px] text-(--bg) shadow-lg',\n            'data-ending-style:animate-out data-ending-style:fade-out-0 data-ending-style:zoom-out-95 not-data-instant:animate-in not-data-instant:fade-in-0 not-data-instant:zoom-in-95',\n            className)} {...props}\n        >\n          {children}\n          <TooltipPrimitive.Arrow\n            className={arrowClasses} render={(props) => (\n              <div\n                className={cn('lily-tooltip-content-2 z-50 size-2.5 rotate-45 rounded-xs bg-(--text)',\n                  'data-[side=top]:translate-x-1/2 data-[side=top]:translate-y-[calc(-50%+2px)]',\n                  'data-[side=bottom]:-translate-x-1/2 data-[side=bottom]:-translate-y-[calc(-50%+1px)]',\n                  'data-[side=right]:translate-x-[calc(50%+2px)] data-[side=right]:translate-y-1/2',\n                  'data-[side=left]:-translate-y-[calc(50%-3px)]',\n                  arrowClasses)}\n                {...props}\n              />\n            )}\n          />\n        </TooltipPrimitive.Popup>\n      </TooltipPrimitive.Positioner>\n    </TooltipPortal>\n  )\n}\n\nexport function TooltipProvider ({ delay = 0, ...props }: TooltipPrimitive.Provider.Props) {\n  return (\n    <TooltipPrimitive.Provider delay={delay} {...props} />\n  )\n}\n\nexport function TooltipTrigger ({ ...props }: TooltipPrimitive.Trigger.Props) {\n  return (\n    <TooltipPrimitive.Trigger {...props} />\n  )\n}\n"
+    }
+  ]
+}
