@@ -7,7 +7,7 @@ export default function EmptyDemo () {
     <Empty className='max-w-sm'>
       <EmptyMedia><InboxIcon aria-hidden='true' /></EmptyMedia>
       <EmptyTitle>No messages</EmptyTitle>
-      <EmptyDescription>You're all caught up. New messages will show up here.</EmptyDescription>
+      <EmptyDescription>You&apos;re all caught up. New messages will show up here.</EmptyDescription>
       <Button size='sm' variant='soft' className='mt-2'>Refresh</Button>
     </Empty>
   )

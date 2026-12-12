@@ -8,10 +8,10 @@ export default function TabsDemo () {
         <TabsTrigger value='password'>Password</TabsTrigger>
       </TabsList>
       <TabsContent value='account' className='text-sm leading-[1.6] tracking-[-0.39px] text-(--text)/72'>
-        Make changes to your account here. Click save when you're done.
+        Make changes to your account here. Click save when you&apos;re done.
       </TabsContent>
       <TabsContent value='password' className='text-sm leading-[1.6] tracking-[-0.39px] text-(--text)/72'>
-        Change your password here. You'll be signed out afterwards.
+        Change your password here. You&apos;ll be signed out afterwards.
       </TabsContent>
     </Tabs>
   )

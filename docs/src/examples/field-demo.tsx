@@ -7,7 +7,7 @@ export default function FieldDemo () {
       <Field>
         <FieldLabel htmlFor='field-email'>Email</FieldLabel>
         <Input id='field-email' type='email' placeholder='you@example.com' />
-        <FieldDescription>We'll never share your email.</FieldDescription>
+        <FieldDescription>We&apos;ll never share your email.</FieldDescription>
       </Field>
       <Field>
         <FieldLabel htmlFor='field-username'>Username</FieldLabel>

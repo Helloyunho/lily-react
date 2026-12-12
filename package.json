@@ -1,6 +1,6 @@
 {
   "name": "lily-react-monorepo",
-  "version": "0.0.1-pre1",
+  "version": "0.0.1-pre2",
   "description": "A calm, rounded React component library",
   "scripts": {
     "lint": "eslint .",
@@ -22,16 +22,16 @@
   },
   "type": "module",
   "devDependencies": {
-    "@changesets/changelog-github": "^0.7.0",
-    "@changesets/cli": "^2.31.0",
-    "@eslint/js": "^9.39.4",
-    "@types/node": "^25.9.4",
-    "eslint": "^9.39.4",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.1.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.16.0",
     "eslint-plugin-react": "^7.37.5",
-    "globals": "^17.7.0",
-    "neostandard": "^0.13.0",
+    "globals": "^17.15.0",
+    "neostandard": "^0.14.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.62.1"
+    "typescript-eslint": "^8.75.0"
   },
   "private": true
 }

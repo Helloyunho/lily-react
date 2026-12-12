@@ -117,14 +117,14 @@ export function Button ({ className, variant = 'solid', tone = 'brand', size = '
   return (
     (href
       ? (
-        <a data-slot='button' className={classes} href={disabled || loading ? undefined : href} aria-disabled={disabled || loading || undefined} aria-busy={loading || undefined} role={disabled || loading ? 'link' : undefined} tabIndex={tabIndex} onClick={handleClick} {...props}>
-          <Content />
-        </a>
+          <a data-slot='button' className={classes} href={disabled || loading ? undefined : href} aria-disabled={disabled || loading || undefined} aria-busy={loading || undefined} role={disabled || loading ? 'link' : undefined} tabIndex={tabIndex} onClick={handleClick} {...props}>
+            <Content />
+          </a>
         )
       : (
-        <button data-slot='button' className={classes} disabled={disabled} aria-disabled={loading || undefined} aria-busy={loading || undefined} onClick={handleClick} {...props}>
-          <Content />
-        </button>
+          <button data-slot='button' className={classes} disabled={disabled} aria-disabled={loading || undefined} aria-busy={loading || undefined} onClick={handleClick} {...props}>
+            <Content />
+          </button>
         ))
   )
 }

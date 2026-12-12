@@ -32,25 +32,25 @@ export function Avatar ({ src, srcSet, sizes, alt = '', size = 'default', loadin
       <div className='size-full overflow-hidden rounded-full bg-(--text)/8'>
         {showImage
           ? (
-            <img
-              src={src}
-              srcSet={srcSet}
-              sizes={sizes}
-              alt={alt}
-              loading={loading}
-              crossOrigin={crossOrigin}
-              referrerPolicy={referrerPolicy}
-              decoding='async'
-              className='size-full object-cover'
-              onError={() => setFailedSrc(src)}
-            />
+              <img
+                src={src}
+                srcSet={srcSet}
+                sizes={sizes}
+                alt={alt}
+                loading={loading}
+                crossOrigin={crossOrigin}
+                referrerPolicy={referrerPolicy}
+                decoding='async'
+                className='size-full object-cover'
+                onError={() => setFailedSrc(src)}
+              />
             )
           : typeof fallback === 'string'
             ? <div className='flex size-full items-center justify-center font-medium tracking-[-0.39px] text-(--text)/56 select-none'>{fallback}</div>
             : (
-              <div className='flex size-full items-center justify-center text-(--text)/40'>
-                {fallback ?? <UserIcon className='size-[55%]' aria-hidden='true' />}
-              </div>
+                <div className='flex size-full items-center justify-center text-(--text)/40'>
+                  {fallback ?? <UserIcon className='size-[55%]' aria-hidden='true' />}
+                </div>
               )}
       </div>
       {children}

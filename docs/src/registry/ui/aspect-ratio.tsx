@@ -5,10 +5,10 @@ export function AspectRatio ({ ratio, className, ...props }: ComponentProps<'div
   return (
     <div
       data-slot='aspect-ratio' style={
-      {
-        '--ratio': ratio
-      } as CSSProperties
-    } className={cn('relative aspect-(--ratio)', className)} {...props}
+        {
+          '--ratio': ratio
+        } as CSSProperties
+      } className={cn('relative aspect-(--ratio)', className)} {...props}
     />
   )
 }

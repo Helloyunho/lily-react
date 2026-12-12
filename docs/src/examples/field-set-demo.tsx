@@ -21,7 +21,7 @@ export default function FieldSetDemo () {
         <Checkbox id='fs-same' />
         <div className='flex flex-col gap-1'>
           <FieldLabel htmlFor='fs-same'>Same as billing address</FieldLabel>
-          <FieldDescription>We'll copy it over when you save.</FieldDescription>
+          <FieldDescription>We&apos;ll copy it over when you save.</FieldDescription>
         </div>
       </Field>
     </FieldGroup>

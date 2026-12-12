@@ -51,14 +51,14 @@ export function PMCommand ({ className, variant = 'default', command, args, agen
             <TooltipTrigger aria-label='Copy command' onClick={() => copy(text)} className='lily-pm-command-6 ms-auto inline-flex size-7 items-center justify-center rounded-xl bg-(--text)/8 text-(--text)/56 transition-colors duration-150 hover:bg-(--text)/12 hover:text-(--text) focus-visible:outline-none'>
               {status === 'success'
                 ? (
-                  <CheckIcon className='lily-pm-command-7 size-4' aria-hidden='true' />
+                    <CheckIcon className='lily-pm-command-7 size-4' aria-hidden='true' />
                   )
                 : status === 'failure'
                   ? (
-                    <XIcon className='lily-pm-command-8 size-4' aria-hidden='true' />
+                      <XIcon className='lily-pm-command-8 size-4' aria-hidden='true' />
                     )
                   : (
-                    <ClipboardIcon className='lily-pm-command-9 size-4' aria-hidden='true' />
+                      <ClipboardIcon className='lily-pm-command-9 size-4' aria-hidden='true' />
                     )}
             </TooltipTrigger>
             <TooltipContent>

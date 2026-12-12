@@ -10,10 +10,10 @@ export function Checkbox ({ className, checked, indeterminate, ...props }: Check
       <CheckboxPrimitive.Indicator className='flex items-center justify-center'>
         {indeterminate
           ? (
-            <MinusIcon className='size-3.5' aria-hidden='true' />
+              <MinusIcon className='size-3.5' aria-hidden='true' />
             )
           : (
-            <CheckIcon className='size-3.5' aria-hidden='true' />
+              <CheckIcon className='size-3.5' aria-hidden='true' />
             )}
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>

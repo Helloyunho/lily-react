@@ -9,20 +9,20 @@ export function Input ({ className, type, variant = 'box', ...props }: Component
   return (
     (type === 'file'
       ? (
-        <input
-          data-slot='input'
-          className={cn(base, variant === 'line' && line, 'file:mr-3 file:inline-flex file:border-0 file:bg-transparent file:text-sm file:font-medium', className)}
-          type={type}
-          {...props}
-        />
+          <input
+            data-slot='input'
+            className={cn(base, variant === 'line' && line, 'file:mr-3 file:inline-flex file:border-0 file:bg-transparent file:text-sm file:font-medium', className)}
+            type={type}
+            {...props}
+          />
         )
       : (
-        <input
-          data-slot='input'
-          className={cn(base, variant === 'line' && line, className)}
-          type={type}
-          {...props}
-        />
+          <input
+            data-slot='input'
+            className={cn(base, variant === 'line' && line, className)}
+            type={type}
+            {...props}
+          />
         ))
   )
 }

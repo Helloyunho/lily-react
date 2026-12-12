@@ -7,9 +7,9 @@ const ChoiceGroupContext = createContext<{
   size: 'sm' | 'lg'
   setSize: (size: 'sm' | 'lg') => void
 }>({
-      size: 'sm',
-      setSize: () => {}
-    })
+  size: 'sm',
+  setSize: () => {}
+})
 
 const useChoiceGroupContext = () => {
   const context = useContext(ChoiceGroupContext)

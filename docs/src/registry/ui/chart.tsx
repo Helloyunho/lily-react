@@ -162,33 +162,33 @@ export function ChartTooltipContent ({ active, payload, className, indicator = '
               {formatter && item.value !== undefined && item.name
                 ? formatter(item.value, item.name, item, index, item.payload)
                 : (
-                  <>
-                    {itemConfig?.icon
-                      ? <itemConfig.icon />
-                      : !hideIndicator && (
-                        <div
-                          style={{ '--color-bg': indicatorColor, '--color-border': indicatorColor } as React.CSSProperties}
-                          className={cn(
-                            'lily-chart-tooltip-5 shrink-0 rounded-[2px] border-(--color-border) bg-(--color-bg)',
-                            indicator === 'dot' && 'size-2.5',
-                            indicator === 'line' && 'lily-chart-tooltip-6 h-full w-1',
-                            indicator === 'dashed' && 'lily-chart-tooltip-7 w-0 border-[1.5px] border-dashed bg-transparent',
-                            nestLabel && indicator === 'dashed' && 'my-0.5'
+                    <>
+                      {itemConfig?.icon
+                        ? <itemConfig.icon />
+                        : !hideIndicator && (
+                            <div
+                              style={{ '--color-bg': indicatorColor, '--color-border': indicatorColor } as React.CSSProperties}
+                              className={cn(
+                                'lily-chart-tooltip-5 shrink-0 rounded-[2px] border-(--color-border) bg-(--color-bg)',
+                                indicator === 'dot' && 'size-2.5',
+                                indicator === 'line' && 'lily-chart-tooltip-6 h-full w-1',
+                                indicator === 'dashed' && 'lily-chart-tooltip-7 w-0 border-[1.5px] border-dashed bg-transparent',
+                                nestLabel && indicator === 'dashed' && 'my-0.5'
+                              )}
+                            />
                           )}
-                        />
+                      <div className={cn('lily-chart-tooltip-8 flex flex-1 shrink-0 justify-between leading-none', nestLabel ? 'items-end' : 'items-center')}>
+                        <div className='lily-chart-tooltip-9 grid gap-1.5'>
+                          {nestLabel ? tooltipLabel : null}
+                          <span className='lily-chart-tooltip-10 text-(--text)/56'>{itemConfig?.label || String(item.name)}</span>
+                        </div>
+                        {item.value !== undefined && item.value !== null && (
+                          <span className='lily-chart-tooltip-11 font-medium text-(--text) tabular-nums'>
+                            {typeof item.value === 'number' ? item.value.toLocaleString() : String(item.value)}
+                          </span>
                         )}
-                    <div className={cn('lily-chart-tooltip-8 flex flex-1 shrink-0 justify-between leading-none', nestLabel ? 'items-end' : 'items-center')}>
-                      <div className='lily-chart-tooltip-9 grid gap-1.5'>
-                        {nestLabel ? tooltipLabel : null}
-                        <span className='lily-chart-tooltip-10 text-(--text)/56'>{itemConfig?.label || String(item.name)}</span>
                       </div>
-                      {item.value !== undefined && item.value !== null && (
-                        <span className='lily-chart-tooltip-11 font-medium text-(--text) tabular-nums'>
-                          {typeof item.value === 'number' ? item.value.toLocaleString() : String(item.value)}
-                        </span>
-                      )}
-                    </div>
-                  </>
+                    </>
                   )}
             </div>
           )
