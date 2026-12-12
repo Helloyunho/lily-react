@@ -1,5 +1,11 @@
 # lily-react
 
+## 0.1.1
+
+### Patch Changes
+
+- [#3](https://github.com/Helloyunho/lily-react/pull/3) [`13d74e4`](https://github.com/Helloyunho/lily-react/commit/13d74e46e3c16603837fa0ac89598ef045f84b96) Thanks [@Helloyunho](https://github.com/Helloyunho)! - Read the CLI `--version` from `package.json` instead of a hardcoded string, so it stays in sync with changeset releases (0.1.0 still printed `0.0.1-pre1`).
+
 ## 0.1.0
 
 ### Minor Changes
