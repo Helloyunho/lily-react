@@ -29,19 +29,12 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      # Trusted Publishing needs npm >= 11.5.1
-      - run: npm install -g npm@11.9.0
-
       - run: pnpm install --frozen-lockfile
 
       # Pending changesets -> opens/updates a "Version Packages" PR.
       # Once that PR is merged -> runs `ci:release` and publishes.
-      - uses: changesets/action@v1
+      - uses: changesets/action@v2
         with:
-          commit: 'chore(release): version packages'
-          title: 'chore(release): version packages'
-          publish: pnpm ci:release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # no NPM_TOKEN: auth is OIDC (configure Trusted Publishing on npmjs.com)
-          NPM_CONFIG_PROVENANCE: true
+          commit-message: "chore(release): version packages"
+          pr-title: "chore(release): version packages"
+          publish-script: pnpm ci:release
