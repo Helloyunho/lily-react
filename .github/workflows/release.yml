@@ -1,0 +1,47 @@
+name: Release CLI
+
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  release:
+    # never on forks
+    if: github.repository == 'Helloyunho/lily-react'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the version PR and release
+      pull-requests: write
+      id-token: write # npm Trusted Publishing (OIDC) + provenance
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # Trusted Publishing needs npm >= 11.5.1
+      - run: npm install -g npm@11.9.0
+
+      - run: pnpm install --frozen-lockfile
+
+      # Pending changesets -> opens/updates a "Version Packages" PR.
+      # Once that PR is merged -> runs `ci:release` and publishes.
+      - uses: changesets/action@v1
+        with:
+          commit: 'chore(release): version packages'
+          title: 'chore(release): version packages'
+          publish: pnpm ci:release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # no NPM_TOKEN: auth is OIDC (configure Trusted Publishing on npmjs.com)
+          NPM_CONFIG_PROVENANCE: true
