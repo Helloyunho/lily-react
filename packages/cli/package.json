@@ -25,7 +25,8 @@
   "scripts": {
     "dev": "tsdown --watch --sourcemap",
     "build": "tsdown --minify",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "prepublishOnly": "pnpm build"
   },
   "engines": {
     "node": ">=20"
@@ -37,5 +38,9 @@
   },
   "devDependencies": {
     "tsdown": "^0.23.10"
+  },
+  "homepage": "https://lily.helloyunho.xyz",
+  "publishConfig": {
+    "access": "public"
   }
 }

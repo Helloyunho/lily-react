@@ -58,5 +58,5 @@ export function DocPage () {
 }
 
 export function SourceBadge ({ name }: { name: string }) {
-  return <Badge href={`https://github.com/levish0/lily-react/tree/main/docs/src/registry/ui/${name}.tsx`} target='_blank' rel='noreferrer'>Source ↗</Badge>
+  return <Badge href={`https://github.com/Helloyunho/lily-react/tree/main/docs/src/registry/ui/${name}.tsx`} target='_blank' rel='noreferrer'>Source ↗</Badge>
 }

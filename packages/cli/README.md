@@ -17,7 +17,7 @@ Flags: `--yes`, `--overwrite`, `--no-deps`, `--cwd <path>`, `--registry <url|dir
 
 Components are fetched from a registry: a folder of JSON files (`index.json`, `init.json` and one
 `<name>.json` per item). It is generated from `docs/src/registry` by `pnpm --filter docs registry`
-and served by the docs site at `/r`. The CLI reads, in order: `--registry`, `LILY_REGISTRY`, the
+and served by the docs site at <https://lily.helloyunho.xyz/r>. The CLI reads, in order: `--registry`, `LILY_REGISTRY`, the
 `registry` field of `lily.json`, then the default in [`src/constants.ts`](src/constants.ts).
 
 ## Development

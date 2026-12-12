@@ -1,10 +1,14 @@
 {
-  "name": "lily-react",
+  "name": "lily-react-monorepo",
   "version": "0.0.1-pre1",
   "description": "A calm, rounded React component library",
   "scripts": {
     "lint": "eslint .",
-    "fmt": "eslint --fix ."
+    "fmt": "eslint --fix .",
+    "build:cli": "pnpm -F lily-react build",
+    "build:docs": "pnpm -F docs build",
+    "changeset": "changeset",
+    "ci:release": "pnpm build:cli && changeset publish"
   },
   "keywords": [],
   "author": "",
@@ -28,5 +32,6 @@
     "neostandard": "^0.13.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.62.1"
-  }
+  },
+  "private": true
 }

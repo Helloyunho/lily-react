@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lily-react",
+  "compatibility_date": "2026-12-01",
+  // static site: Workers serves ./dist and falls back to index.html so client-side routes
+  // like /docs/components/button resolve on a hard refresh
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "lily.helloyunho.xyz", "custom_domain": true }
+  ]
+}
